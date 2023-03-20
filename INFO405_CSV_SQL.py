@@ -11,7 +11,7 @@ import os
 
 fichiercsv = "info405_projet_data_final_v4.csv"  ## à initialiser avec vos informations
 fichiersql = "bdcsv.sql"                         ## à initialiser avec vos informations
-chemin="C:/Users/joker/Documents/projetInfo405/projetinfo405"
+chemin="C:/Users/liam/Documents/Polytech/Peip2/projetinfo405"
 
 ## Types Mysql
 numeric_types = ["BOOLEAN", "INTEGER", "SMALLINT", "DECIMAL", "NUMERIC","FLOAT", "REAL", "INT"]
@@ -40,7 +40,11 @@ colonnes1 = ["Numero_etudiant", "Nom","Prenom","Genre","Groupe_de_TD","Groupe_de
 ## Les informations pour la création de la table regroupées dans un dictionnaire
 table1 = {'nomtable': nomtable1, 'dicocolonnes': dicocolonnes1, 'colonnes': colonnes1} ## à initialiser avec vos informations
 
-nomtable2 = "etudiant"
+nomtable2 = "sequence"
+
+dicocolonnes1 = [{'nom': 'Numero_etudiant', 'type': 'integer'},
+             {'nom': 'Nom', 'type': 'varchar(20)'}]
+
 
 ## La liste des tables à générer
 tables = [table1]    ## à initialiser avec vos informations
