@@ -9,9 +9,9 @@ import os
 ## Chemin où se trouve le fichier json de nom fichierjson ; fichiersql contiendra le script sql géné
 
 
-fichiercsv = "info405_projet_data_final_v4.csv"  ## à initialiser avec vos informations
-fichiersql = "bdcsv.sql"                         ## à initialiser avec vos informations
-chemin="C:/Users/joker/Documents/projetInfo405/projetinfo405"
+fichiercsv = "info405_projet_data.csv"  ## à initialiser avec vos informations
+fichiersql = "bdcsv.sql"                ## à initialiser avec vos informations
+chemin="D:\Louna\Documents\Polytech\Semestre 4\INFO405\Projet\projetinfo405"
 
 ## Types Mysql
 numeric_types = ["BOOLEAN", "INTEGER", "SMALLINT", "DECIMAL", "NUMERIC","FLOAT", "REAL", "INT"]
@@ -22,20 +22,14 @@ string_types = ["CHAR", "VARCHAR", "BINARY", "VARBINARY", "BLOB", "TEXT", "ENUM"
 ## Exemple ci-après :
 
 ## Le nom qui sera donné à la table sql générée
-nomtable1 = "etudiant" ## à initialiser avec vos informations
+nomtable1 = "Sequence" ## à initialiser avec vos informations
 
 ## Définition des colonnes avec leur nom et leur type sql (cf. varaibles globales numeric_types et string_types
 ## IMPORTANT : les noms de colonnes doivent correspondre à ceux contenus dans le fichier json
-dicocolonnes1 = [{'nom': 'Numero_etudiant', 'type': 'integer'},
-             {'nom': 'Nom', 'type': 'varchar(20)'},
-             {'nom': 'Prenom', 'type': 'varchar(20)'},
-             {'nom': 'Genre', 'type': 'varchar(1)'},
-             {'nom': 'Groupe_de_TD', 'type': 'varchar(1)'},
-             {'nom': 'Groupe_de_TP', 'type': 'varchar(1)'},
-             {'nom': 'Adresse_de_courriel', 'type': 'varchar(50)'}] ## à initialiser avec vos informations
+dicocolonnes1 = [{'nom': 'S__QCM_date_limite', 'type': 'Date'}] ## à initialiser avec vos informations
 
 ## Les colonnes du fichier json que l'on souhaite extraire ## à initialiser avec vos informations
-colonnes1 = ["Numero_etudiant", "Nom","Prenom","Genre","Groupe_de_TD","Groupe_de_TP","Adresse_de_courriel"]  ## doivent correspondre aux colonnes dans le fichier csv
+colonnes1 = ["DateLimite"]  ## doivent correspondre aux colonnes dans le fichier csv
 
 ## Les informations pour la création de la table regroupées dans un dictionnaire
 table1 = {'nomtable': nomtable1, 'dicocolonnes': dicocolonnes1, 'colonnes': colonnes1} ## à initialiser avec vos informations
