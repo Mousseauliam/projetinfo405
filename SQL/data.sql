@@ -60,3 +60,50 @@ INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (84561252,'ATKINSON','Tamia','F','G','G2','Tamia.ATKINSON@mon.univ.fr');
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (77135867,'BOUCHARD','Julen','M','G','G2','Julen.BOUCHARD@mon.univ.fr');
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (39687365,'YATES','Tiffen','F','D','D1','Tiffen.YATES@mon.univ.fr');
+
+
+
+TRUNCATE TABLE sequence; -- permet de vider toutes les données présentes dans la table
+INSERT INTO sequence(Date_limite) VALUES ('2022-03-16 19:00:00');
+INSERT INTO sequence(Date_limite) VALUES ('2022-03-23 19:00:00');
+INSERT INTO sequence(Date_limite) VALUES ('2022-03-29 13:00:00');
+INSERT INTO sequence(Date_limite) VALUES ('2022-04-06 19:00:00');
+INSERT INTO sequence(Date_limite) VALUES ('2022-04-13 19:00:00');
+INSERT INTO sequence(Date_limite) VALUES ('2022-04-25 19:00:00');
+
+
+
+TRUNCATE TABLE activite; -- permet de vider toutes les données présentes dans la table
+INSERT INTO activite(type, Numero_sequence) VALUES ("Sondage",1);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Inscription",1);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",1);
+INSERT INTO activite(type, Numero_sequence) VALUES ("QCM",1);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Cours",1);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",1);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",2);
+INSERT INTO activite(type, Numero_sequence) VALUES ("QCM",2);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Cours 1",2);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Cours 2",2);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",2);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",3);
+INSERT INTO activite(type, Numero_sequence) VALUES ("QCM",3);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Cours",3);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",3);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",4);
+INSERT INTO activite(type, Numero_sequence) VALUES ("QCM",4);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Cours",4);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",4);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice 1",5);
+INSERT INTO activite(type, Numero_sequence) VALUES ("QCM",5);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Cours",5);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",5);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice 2",5);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Cours",6);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",6);
+INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",6);
+
+
+
+INSERT INTO controle(Nom) VALUES ("CC1");
+INSERT INTO controle(Nom) VALUES ("CC2");
+INSERT INTO controle(Nom) VALUES ("CC3");
