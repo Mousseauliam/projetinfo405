@@ -66,7 +66,13 @@ CREATE TABLE liaisonEtuCC(
     CONSTRAINT fk_liaisonEtuCC_controle FOREIGN KEY (idControle) REFERENCES controle (idControle)
     );   
 <<<<<<< SQL/schema.sql
-DROP TABLE IF EXISTS LiaisonEtuCC;
-CREATE TABLE LiaisonEtuCC(Numero_etudiant integer,CC1_note_sur_20 float);
 =======
 >>>>>>> SQL/schema.sql
+
+CREATE TABLE liaison_etu_act(
+    Numero_etudiant integer,
+    idActivite integer,
+    Date_rendu Date,
+    CONSTRAINT pk_liaison_etu_act PRIMARY KEY (Numero_etudiant,idActivite),
+    CONSTRAINT fk_liaison_etu_act_etudiant FOREIGN KEY (Numero_etudiant) REFERENCES etudiant (Numero_etudiant),
+    CONSTRAINT fk_liaison_etu_act_activite FOREIGN KEY (idActivite) REFERENCES activite (idActivite));
