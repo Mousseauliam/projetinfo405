@@ -9,9 +9,11 @@ import os
 ## Chemin où se trouve le fichier json de nom fichierjson ; fichiersql contiendra le script sql géné
 
 
+
 fichiercsv = "info405_projet_data.csv"  ## à initialiser avec vos informations
 fichiersql = "bdcsv.sql"                ## à initialiser avec vos informations
 chemin="C:/Users/joker/Documents/projetInfo405/projetinfo405"
+
 
 ## Types Mysql
 numeric_types = ["BOOLEAN", "INTEGER", "SMALLINT", "DECIMAL", "NUMERIC","FLOAT", "REAL", "INT"]
@@ -34,6 +36,7 @@ colonnes1 = ["Numero_etudiant","S1_QCM_date_rendu"]  ## doivent correspondre aux
 
 ## Les informations pour la création de la table regroupées dans un dictionnaire
 table1 = {'nomtable': nomtable1, 'dicocolonnes': dicocolonnes1, 'colonnes': colonnes1} ## à initialiser avec vos informations
+
 
 
 ## La liste des tables à générer
