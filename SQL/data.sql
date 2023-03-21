@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-TRUNCATE TABLE etudiant;
-=======
-TRUNCATE TABLE etudiant; 
->>>>>>> main
+
 
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (90581783,'RUSSELL','Jibril','M','D','D2','Jibril.RUSSELL@mon.univ.fr');
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (55263241,'POTIER','Anaïs','F','E','E1','Anaïs.POTIER@mon.univ.fr');
@@ -66,12 +62,7 @@ INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (39687365,'YATES','Tiffen','F','D','D1','Tiffen.YATES@mon.univ.fr');
 
 
-<<<<<<< HEAD
-TRUNCATE TABLE sequence;
-=======
 
-TRUNCATE TABLE sequence; 
->>>>>>> main
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-16 19:00:00');
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-23 19:00:00');
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-29 13:00:00');
@@ -80,11 +71,6 @@ INSERT INTO sequence(Date_limite) VALUES ('2022-04-13 19:00:00');
 INSERT INTO sequence(Date_limite) VALUES ('2022-04-25 19:00:00');
 
 
-<<<<<<< HEAD
-=======
-
->>>>>>> main
-TRUNCATE TABLE activite;
 INSERT INTO activite(type, Numero_sequence) VALUES ("Sondage",1);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Inscription",1);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",1);
@@ -114,14 +100,11 @@ INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",6);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",6);
 
 
-TRUNCATE TABLE controle;
 INSERT INTO controle(Nom) VALUES ("CC1");
 INSERT INTO controle(Nom) VALUES ("CC2");
 INSERT INTO controle(Nom) VALUES ("CC3");
 
 
-
-TRUNCATE TABLE liaisonEtuCC;
 INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(90581783,1,12);
 INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(55263241,1,7,5);
 INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(62077243,1,8);
@@ -369,3 +352,188 @@ insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(842930
 insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84561252,3,'2022-03-14 18:09:32');
 insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(77135867,3,'2022-03-16 13:21:56');
 insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(39687365,3,'2022-03-16 18:32:48');
+
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(90581783,4,'2022-03-14 22:14:34');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55263241,4,'2022-03-17 14:46:02');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(62077243,4,'2022-03-15 22:15:40');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(96528780,4,'2022-03-09 14:29:25');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66428164,4,'2022-03-16 13:13:22');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(72994444,4,'2022-03-15 19:58:04');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(57779443,4,'2022-03-16 10:53:04');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33476837,4,'2022-03-16 11:40:16');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33841111,4,'2022-03-23 18:55:09');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(92584421,4,'2022-03-15 17:13:48');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33786119,4,'2022-03-16 18:05:16');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66922679,4,'2022-03-16 13:47:47');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(07401995,4,'2022-03-13 18:25:36');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(47588500,4,'2022-03-21 18:03:37');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(42450947,4,'2022-03-14 10:11:17');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(42690271,4,'2022-03-20 20:21:29');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(58512602,4,'2022-03-09 14:29:35');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(20634414,4,'2022-03-14 17:37:28');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(03658423,4,'2022-03-15 15:26:34');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(18719240,4,'2022-03-15 16:49:47');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(98316970,4,'2022-03-16 18:48:07');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(74301774,4,'2022-03-16 16:46:59');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(50752866,4,'2022-03-20 17:18:38');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(45431903,4,'2022-03-15 16:40:32');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(44533110,4,'2022-03-10 08:32:52');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(94795397,4,'2022-03-21 14:04:24');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(52762624,4,'2022-03-16 13:52:44');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(09664784,4,'2022-03-22 08:53:54');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(46638699,4,'2022-03-16 08:26:48');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(49741830,4,'2022-03-15 23:59:59');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(30104416,4,'2022-03-15 15:02:18');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(59729488,4,'2022-03-16 13:31:24');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(10892630,4,'2022-03-17 18:46:38');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33653912,4,'2022-03-16 13:45:35');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(92705198,4,'2022-03-14 20:39:11');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(52451725,4,'2022-03-16 14:47:51');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(37657951,4,'2022-03-14 09:17:56');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55933386,4,'2022-03-14 07:51:07');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(68760900,4,'2022-03-14 23:10:54');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(91397001,4,'2022-01-31 23:34:32');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(97683977,4,'2022-03-16 13:00:17');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(10580232,4,'2022-03-15 16:40:28');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(46277738,4,'2022-03-13 18:20:15');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55756178,4,'2022-03-16 18:08:17');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(86950405,4,'2022-03-16 16:14:29');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(05095295,4,'2022-03-16 13:20:16');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(89083087,4,'2022-03-15 17:57:50');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(63549760,4,'2022-03-15 23:10:29');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(02891848,4,'2022-03-12 18:14:53');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(26497724,4,'2022-03-16 09:33:26');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(22520574,4,'2022-03-13 17:16:19');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84609081,4,'2022-03-15 14:40:11');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(56953441,4,'2022-03-15 15:55:35');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(40283193,4,'2022-03-21 08:14:51');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(93563521,4,'2022-03-13 18:11:36');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66461177,4,'2022-03-14 11:21:10');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84293069,4,'2022-03-16 11:10:21');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84561252,4,'2022-03-14 18:09:42');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(77135867,4,'2022-03-16 13:22:35');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(39687365,4,'2022-03-20 13:20:35');
+
+
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(90581783,5,'2022-03-14 22:23:41');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55263241,5,'2022-03-17 01:04:04');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(62077243,5,'2022-03-15 22:15:33');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(96528780,5,'2022-03-09 14:29:33');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66428164,5,'2022-03-16 13:13:29');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(72994444,5,'2022-03-15 23:39:07');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(57779443,5,'2022-03-16 10:53:23');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33476837,5,'2022-03-16 11:40:21');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33841111,5,'2022-03-23 18:54:54');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(92584421,5,'2022-03-15 17:13:57');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33786119,5,'2022-03-16 18:05:30');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66922679,5,'2022-03-16 18:55:21');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(07401995,5,'2022-03-15 17:57:39');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(47588500,5,'2022-03-09 14:29:42');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(42450947,5,'2022-03-14 10:12:23');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(42690271,5,'2022-03-20 20:21:25');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(58512602,5,'2022-03-07 11:10:52');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(20634414,5,'2022-03-14 17:37:35');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(03658423,5,'2022-03-14 20:47:10');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(18719240,5,'2022-03-15 16:49:53');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(98316970,5,'2022-03-16 18:48:12');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(74301774,5,'2022-03-16 16:39:32');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(50752866,5,'2022-03-20 17:18:15');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(45431903,5,'2022-03-15 16:31:45');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(44533110,5,'2022-03-07 14:53:42');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(94795397,5,'2022-03-21 14:04:35');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(52762624,5,'2022-03-16 01:00:07');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(09664784,5,'2022-03-19 00:54:43');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(46638699,5,'2022-03-16 08:26:57');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(49741830,5,'2022-03-16 13:41:15');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(30104416,5,'2022-03-17 15:21:02');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(59729488,5,'2022-03-16 10:10:11');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(10892630,5,'2022-03-17 18:46:49');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33653912,5,'2022-03-16 13:45:47');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(92705198,5,'2022-03-13 17:56:55');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(52451725,5,'2022-03-16 15:00:08');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(37657951,5,'2022-03-14 09:18:07');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55933386,5,'2022-03-14 07:05:20');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(68760900,5,'2022-03-14 08:31:27');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(91397001,5,'2022-01-31 23:34:34');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(97683977,5,'2022-03-16 13:00:08');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(10580232,5,'2022-03-15 16:31:51');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(46277738,5,'2022-03-13 18:07:13');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55756178,5,'2022-03-16 18:09:18');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(86950405,5,'2022-03-16 12:55:59');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(05095295,5,'2022-03-16 09:41:41');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(89083087,5,'2022-03-15 17:31:02');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(63549760,5,'2022-03-15 23:10:33');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(02891848,5,'2022-03-12 18:15:09');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(26497724,5,'2022-03-16 18:01:40');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(22520574,5,'2022-03-13 17:17:28');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84609081,5,'2022-03-15 14:40:37');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(56953441,5,'2022-03-15 15:55:42');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(40283193,5,'2022-03-23 14:40:15');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(93563521,5,'2022-03-13 18:11:41');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66461177,5,'2022-03-14 11:18:09');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84293069,5,'2022-03-16 09:21:35');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84561252,5,'2022-03-14 18:07:43');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(77135867,5,'2022-03-16 13:22:25');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(39687365,5,'2022-03-20 13:20:19');
+
+
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(90581783,6,'2022-03-14 22:54:43');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55263241,6,'2022-03-17 01:04:14');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(62077243,6,'2022-03-22 08:52:09');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(96528780,6,'2022-03-09 14:29:36');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66428164,6,'2022-03-16 13:13:34');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(72994444,6,'2022-03-15 23:39:12');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(57779443,6,'2022-03-17 10:55:46');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33476837,6,'2022-03-16 11:40:24');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33841111,6,'2022-03-23 18:54:58');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(92584421,6,'2022-03-15 17:14:01');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33786119,6,'2022-03-16 18:05:34');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66922679,6,'2022-03-16 18:55:24');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(07401995,6,'2022-03-15 18:12:04');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(47588500,6,'2022-03-09 14:30:07');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(42450947,6,'2022-03-14 10:14:37');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(42690271,6,'2022-03-20 20:21:18');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(58512602,6,'2022-03-09 14:29:28');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(20634414,6,'2022-03-16 19:37:02');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(03658423,6,'2022-03-16 19:11:47');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(18719240,6,'2022-03-15 16:59:27');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(98316970,6,'2022-03-16 18:48:16');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(74301774,6,'2022-03-16 17:33:24');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(50752866,6,'2022-03-20 17:18:43');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(45431903,6,'2022-03-16 18:39:59');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(44533110,6,'2022-03-10 08:33:00');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(94795397,6,'2022-03-21 14:04:40');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(52762624,6,'2022-03-16 13:52:40');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(09664784,6,'2022-03-22 08:53:37');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(46638699,6,'2022-03-16 08:36:38');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(49741830,6,'2022-03-16 13:41:21');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(30104416,6,'2022-03-22 15:24:05');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(59729488,6,'2022-03-16 18:55:13');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(10892630,6,'2022-03-17 18:52:53');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(33653912,6,'2022-03-16 14:27:10');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(92705198,6,'2022-03-14 20:39:07');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(52451725,6,'2022-03-16 15:13:42');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(37657951,6,'2022-03-14 10:24:48');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55933386,6,'2022-03-14 07:05:04');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(68760900,6,'2022-03-14 23:05:17');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(91397001,6,'2022-01-31 23:34:34');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(97683977,6,'2022-03-16 13:00:22');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(10580232,6,'2022-03-16 18:36:10');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(46277738,6,'2022-03-13 18:20:11');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(55756178,6,'2022-03-16 19:11:41');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(86950405,6,'2022-03-16 12:56:03');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(05095295,6,'2022-03-16 13:20:25');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(89083087,6,'2022-03-15 18:01:49');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(63549760,6,'2022-03-15 23:10:37');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(02891848,6,'2022-03-16 14:40:17');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(26497724,6,'2022-03-16 18:01:47');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(22520574,6,'2022-03-13 17:17:31');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84609081,6,'2022-03-15 14:40:39');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(56953441,6,'2022-03-23 17:10:39');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(40283193,6,'2022-03-23 14:40:32');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(93563521,6,'2022-03-13 18:12:20');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(66461177,6,'2022-03-16 13:40:31');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84293069,6,'2022-04-06 18:16:17');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(84561252,6,'2022-03-15 20:30:24');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(77135867,6,'2022-03-16 13:35:42');
+insert into liaison_etu_act(Numero_etudiant,idActivite,Date_rendu) values(39687365,6,'2022-03-20 13:20:26');

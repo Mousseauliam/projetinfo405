@@ -29,10 +29,10 @@ nomtable1 = "liaison_etu_act" ## à initialiser avec vos informations
 ## Définition des colonnes avec leur nom et leur type sql (cf. varaibles globales numeric_types et string_types
 ## IMPORTANT : les noms de colonnes doivent correspondre à ceux contenus dans le fichier json
 dicocolonnes1 = [{'nom': 'Numero_etudiant', 'type': 'integer'},
-             {'nom': 'S1_QCM_date_rendu', 'type': 'Date'}] ## à initialiser avec vos informations
+             {'nom': 'S1_Forum_date_rendu', 'type': 'Date'}] ## à initialiser avec vos informations
 
 ## Les colonnes du fichier json que l'on souhaite extraire ## à initialiser avec vos informations
-colonnes1 = ["Numero_etudiant","S1_QCM_date_rendu"]  ## doivent correspondre aux colonnes dans le fichier csv
+colonnes1 = ["Numero_etudiant","S1_Forum_date_rendu"]  ## doivent correspondre aux colonnes dans le fichier csv
 
 ## Les informations pour la création de la table regroupées dans un dictionnaire
 table1 = {'nomtable': nomtable1, 'dicocolonnes': dicocolonnes1, 'colonnes': colonnes1} ## à initialiser avec vos informations
