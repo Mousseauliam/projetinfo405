@@ -1,4 +1,4 @@
-TRUNCATE TABLE etudiant; -- permet de vider toutes les données présentes dans la table
+TRUNCATE TABLE etudiant;
 
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (90581783,'RUSSELL','Jibril','M','D','D2','Jibril.RUSSELL@mon.univ.fr');
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (55263241,'POTIER','Anaïs','F','E','E1','Anaïs.POTIER@mon.univ.fr');
@@ -62,8 +62,7 @@ INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (39687365,'YATES','Tiffen','F','D','D1','Tiffen.YATES@mon.univ.fr');
 
 
-
-TRUNCATE TABLE sequence; -- permet de vider toutes les données présentes dans la table
+TRUNCATE TABLE sequence;
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-16 19:00:00');
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-23 19:00:00');
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-29 13:00:00');
@@ -72,8 +71,7 @@ INSERT INTO sequence(Date_limite) VALUES ('2022-04-13 19:00:00');
 INSERT INTO sequence(Date_limite) VALUES ('2022-04-25 19:00:00');
 
 
-
-TRUNCATE TABLE activite; -- permet de vider toutes les données présentes dans la table
+TRUNCATE TABLE activite;
 INSERT INTO activite(type, Numero_sequence) VALUES ("Sondage",1);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Inscription",1);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",1);
@@ -103,7 +101,7 @@ INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",6);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",6);
 
 
-
+TRUNCATE TABLE controle;
 INSERT INTO controle(Nom) VALUES ("CC1");
 INSERT INTO controle(Nom) VALUES ("CC2");
 INSERT INTO controle(Nom) VALUES ("CC3");

@@ -1,4 +1,4 @@
---Creation de la classe etudiant
+
 DROP TABLE IF EXISTS etudiant;
 
 CREATE TABLE etudiant(
@@ -11,7 +11,6 @@ CREATE TABLE etudiant(
     Adresse_de_courriel varchar(50)
     );
 
---Creation de la classe sequence
 DROP TABLE IF EXISTS sequence;
 
 CREATE TABLE sequence(
@@ -19,17 +18,15 @@ CREATE TABLE sequence(
     Date_limite DATETIME
     );
 
---Creation de la classe activité
 DROP TABLE IF EXISTS activite;
 
 CREATE TABLE activite(
     idActivite integer AUTO_INCREMENT primary key,
     type varchar(20),
     Numero_sequence integer,
-    CONSTRAINT fk_activite_sequence FOREIGN KEY (Numero_sequence) REFERENCES sequence (Numero_sequence)
+    CONSTRAINT fk_activite_sequence FOREIGN KEY (Numero_sequence) REFERENCES sequence (Numero_sequence) ON DELETE CASCADE
     );   
 
---Creation de la classe controle
 DROP TABLE IF EXISTS controle;
 
 CREATE TABLE controle(
