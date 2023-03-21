@@ -36,3 +36,15 @@ CREATE TABLE controle(
     idControle integer AUTO_INCREMENT primary key,
     nom VARCHAR(20)
     );   
+    
+--Creation de la classe de liaison etudiant/controle
+DROP TABLE IF EXISTS liaisonEtuCC;
+
+CREATE TABLE liaisonEtuCC(
+    Numero_etudiant integer,
+    idControle integer,
+    Note float,
+    CONSTRAINT pk_liaisonEtuCC PRIMARY KEY (Numero_etudiant,idControle),
+    CONSTRAINT fk_liaisonEtuCC_etudiant FOREIGN KEY (Numero_etudiant) REFERENCES etudiant (Numero_etudiant),
+    CONSTRAINT fk_liaisonEtuCC_controle FOREIGN KEY (idControle) REFERENCES controle (idControle)
+    );   
