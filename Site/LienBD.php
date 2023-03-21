@@ -1,6 +1,6 @@
 <?php
 
-include_once ("../include/mysql_tp-epua_inc.php");
+include_once ("../../include/mysql_tp-epua_inc.php");
 /* 
 Ce fichier permet de charger les variables suivantes (à utiliser ensuite avec le mot clé global dans les functions):
 $mysql_user = "";
