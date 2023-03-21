@@ -1,4 +1,4 @@
-TRUNCATE TABLE etudiant; -- permet de vider toutes les données présentes dans la table
+TRUNCATE TABLE etudiant; 
 
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (90581783,'RUSSELL','Jibril','M','D','D2','Jibril.RUSSELL@mon.univ.fr');
 INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,Adresse_de_courriel) VALUES (55263241,'POTIER','Anaïs','F','E','E1','Anaïs.POTIER@mon.univ.fr');
@@ -63,7 +63,7 @@ INSERT INTO etudiant(Numero_etudiant,Nom,Prenom,Genre,Groupe_de_TD,Groupe_de_TP,
 
 
 
-TRUNCATE TABLE sequence; -- permet de vider toutes les données présentes dans la table
+TRUNCATE TABLE sequence; 
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-16 19:00:00');
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-23 19:00:00');
 INSERT INTO sequence(Date_limite) VALUES ('2022-03-29 13:00:00');
@@ -73,7 +73,7 @@ INSERT INTO sequence(Date_limite) VALUES ('2022-04-25 19:00:00');
 
 
 
-TRUNCATE TABLE activite; -- permet de vider toutes les données présentes dans la table
+TRUNCATE TABLE activite;
 INSERT INTO activite(type, Numero_sequence) VALUES ("Sondage",1);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Inscription",1);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",1);
@@ -103,7 +103,72 @@ INSERT INTO activite(type, Numero_sequence) VALUES ("Forum",6);
 INSERT INTO activite(type, Numero_sequence) VALUES ("Exercice",6);
 
 
-
+TRUNCATE TABLE controle;
 INSERT INTO controle(Nom) VALUES ("CC1");
 INSERT INTO controle(Nom) VALUES ("CC2");
 INSERT INTO controle(Nom) VALUES ("CC3");
+
+
+
+TRUNCATE TABLE liaisonEtuCC;
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(90581783,1,12);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(55263241,1,7,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(62077243,1,8);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(96528780,1,13,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(66428164,1,11,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(72994444,1,4);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(57779443,1,7,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(33476837,1,9,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(33841111,1,1);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(92584421,1,13,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(33786119,1,4,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(66922679,1,8,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(07401995,1,19);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(47588500,1,14,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(42450947,1,9);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(42690271,1,11,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(58512602,1,15);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(20634414,1,18,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(03658423,1,8);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(18719240,1,15);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(98316970,1,3);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(74301774,1,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(50752866,1,14,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(45431903,1,16);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(44533110,1,11,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(94795397,1,9,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(52762624,1,16,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(09664784,1,);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(46638699,1,9);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(49741830,1,4);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(30104416,1,14);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(59729488,1,17);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(10892630,1,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(33653912,1,5,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(92705198,1,17,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(52451725,1,12);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(37657951,1,12,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(55933386,1,11);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(68760900,1,14);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(91397001,1,8,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(97683977,1,3,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(10580232,1,15);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(46277738,1,14,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(55756178,1,9,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(86950405,1,20);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(05095295,1,12);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(89083087,1,8);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(63549760,1,9,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(02891848,1,14,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(26497724,1,15,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(22520574,1,18,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(84609081,1,8,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(56953441,1,2);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(40283193,1,3);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(93563521,1,7);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(66461177,1,10);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(84293069,1,7);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(84561252,1,16,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(77135867,1,18,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle,Note) values(39687365,1,14,5);
+INSERT INTO liaisonEtuCC(Numero_etudiant,idControle) values(9664784,1);
