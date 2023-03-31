@@ -1,5 +1,55 @@
 /* ficher pour le css du site */
 
+.logo{
+    background-color: rgb(0, 0, 0);
+    padding: .5em;
+    border-radius: 1em;
+    width: 15.5%;
+    margin-top: 10px;
+    height:15vh;
 
+}
+/* classe de la premiere colone comprenant la barre de recherche, le tableau les la zone des moyenne*/
 
+.rechercheTab{
+    background-color: rgb(0, 0, 0);
+    padding: .5em;
+    border-radius: 1em;
+    width: 25.5%;
+    margin-top: 10px;
+    height:15vh;
+}
+
+.tableau{
+    background-color: rgb(0, 0, 0);
+    padding: .5em;
+    border-radius: 1em;
+    width: 25.5%;
+    margin-top: 10px;
+    height:40vh;
+}
+
+.repertoireNote{
+    background-color: rgb(0, 0, 0);
+    padding: .5em;
+    border-radius: 1em;
+    width: 25.5%;
+    margin-top: 10px;
+    height:30vh;
+}
+/* classe de la deuxieme colone comprenant le graphique et les legendes  */
+
+.graphique{
+    background-color: rgb(0, 255, 0);
+    padding: .5em;
+    border-radius: 1em;
+    width: 25.5%;
+    margin-top: 10px;
+    margin-left: 10px;
+    height:30vh;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+}
+/* classe de la derniere colone avec clalendrier agenda et les info de elever rechercher */
 
