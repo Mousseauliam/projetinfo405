@@ -2,11 +2,11 @@
 
 SELECT Nom,Prenom FROM etudiant ORDER BY Nom,Prenom;
 
---éleve qui on la moyenne
+--éleves qui ont la moyenne
 
 
 
---éleve qui n'ons pas la moyenne
+--éleves qui n'ont pas la moyenne
 
 
 
