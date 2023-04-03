@@ -35,7 +35,7 @@
             
             $connexionBD = new LienBD(); /* création d'une connexion avec la BD*/
 
-            $sql = "SELECT Nom,Prenom FROM etudiant ORDER BY Nom,Prenom;"; /* Préparation d'une requète*/
+            $sql = "SELECT Nom,Prenom FROM etudiant where Nom=searchTerm  OR Prenom =searchTerm  ;"; /* Préparation d'une requète*/
             $resultat = $connexionBD->requeterMaBD($sql); /*lancement de la requête sur la BD et récupération du résultat*/
 
             /* affichage dans la page html des lignes contenus dans le résultat*/
