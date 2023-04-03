@@ -17,7 +17,7 @@
                             <DEUXIEME barre recherche sous les filieres>
 
     <div class="search-box2">
-      <input type="text" name="" class="search-txt2" placeholder="Tapez pour rechercher" />
+      <input type="text" id="test" name="" class="search-txt2" placeholder="Tapez pour rechercher" onkeydown="searchFunction(event)" />
       <a class="search-btn2" href="#">
         <i class="fa fa-search" aria-hidden="true"></i>
       </a>
@@ -111,5 +111,14 @@
     <div class="graphique">
 
     </div>
+    <script>
+      function searchFunction(event) {
+        if (event.keyCode === 13) { // Vérifie si la touche Entrée est pressée
+          var searchTerm = document.getElementById("test").value;
+          alert("Vous avez recherché : " + searchTerm);
+          event.preventDefault(); // Empêche la soumission du formulaire
+        }
+      }
+    </script>
 </body>
 </html>
