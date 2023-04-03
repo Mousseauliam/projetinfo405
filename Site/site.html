@@ -189,10 +189,14 @@
             
         </div>
     </div>
-
-
-    
-  
-</div>
+    <script>
+      function searchFunction(event) {
+        if (event.keyCode === 13) { // Vérifie si la touche Entrée est pressée
+          var searchTerm = document.getElementById("test").value;
+          alert("Vous avez recherché : " + searchTerm);
+          event.preventDefault(); // Empêche la soumission du formulaire
+        }
+      }
+    </script>
 </body>
 </html>
