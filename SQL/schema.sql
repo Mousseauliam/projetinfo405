@@ -48,7 +48,7 @@ CREATE TABLE liaisonEtuCC(
 CREATE TABLE liaison_etu_act(
     Numero_etudiant integer,
     idActivite integer,
-    Date_rendu Date,
+    Date_rendu DATETIME,
     CONSTRAINT pk_liaison_etu_act PRIMARY KEY (Numero_etudiant,idActivite),
     CONSTRAINT fk_liaison_etu_act_etudiant FOREIGN KEY (Numero_etudiant) REFERENCES etudiant (Numero_etudiant),
     CONSTRAINT fk_liaison_etu_act_activite FOREIGN KEY (idActivite) REFERENCES activite (idActivite));
