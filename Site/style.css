@@ -1,5 +1,260 @@
 /* ficher pour le css du site */
 
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;    
+}
 
+/* style pour le menu deroulant filieres TD etc */
 
+nav{
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    top: 0px;
+}
 
+nav ul{
+    list-style-type: none;
+}
+
+nav ul li{
+    float: left;
+    width: 5%;
+    text-align: center;
+    position: relative;
+}
+
+nav ul::after{
+    content: "";
+    display: table;
+    clear: both;
+}
+
+nav a{
+    display: block;
+    text-decoration: none;
+    color: black; /* couleur des texte au debut*/
+    border-bottom: 2px solid transparent;
+    padding: 10px 10px;
+}
+
+nav a:hover{
+    color: #00a08d; /* couleur des titres des menus qui changent de couleur qd passe souris dessus*/
+    border-bottom: 2px solid #00a08d;/*  couleur de la barre sous le titre*/
+}
+
+.sous{
+    display: none;
+    background-color:  #00a08d;/* couleur de fond du deroulement*/
+    position: absolute;
+    width: 100%;
+    z-index: 1000;
+}
+nav > ul li:hover .sous{
+    display: block;
+}
+.sous li{
+    float: none;
+    width: 100%;
+    text-align: left;
+}
+.sous a{
+    padding: 10px;
+    border-bottom: none;
+}
+.sous a:hover{
+    border-bottom: none;
+    background-color:#c9cfc9	; /* couleur des sous menu quand passe souris dessus*/
+}
+.deroulant > a::after{
+    content:" ▼";
+    font-size: 15px;
+}
+
+.conteneur{
+  margin: 50px 20px;
+  height: 1500px;
+}
+/* fin du style pour menu deroulant avec filieres, TD etc*/
+
+/* style pour la barre de recherche sous menu filiere*/
+
+body {
+    margin: 12px ;
+    padding: 0;
+    background: white;
+  }
+  .search-box1 {
+    position: absolute;
+    top: 27%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    background: #00a08d;
+    height: 25px; /* largeur de la barre de recherche*/
+    border-radius: 30px;
+    padding: 10px;
+  }
+  .search-box1:hover > .search-txt1 {
+    width: 180px; /* taille de la barre une fois etendue*/
+    padding: 6px; /* pareil*/
+  }
+  .search-box1:hover > .search-btn1 {
+    background: white;/* couleur du rond quand passe la souris dessus*/
+    color: black; /* couleur de la loupe quand passe souris dessus*/
+  }
+  .search-btn1 {
+    color: #eeeeee; /* jsp a quoi sert cette couleur*/
+    float: right;
+    width: 25px; /* taille du cercle contenant loupe, pareil ligne en dessous*/
+    height: 25px; 
+    border-radius: 50%;
+    background: #2f3640; /* couleur initiale du cercle*/
+    display: flex;
+    justify-content: center; /* centre le dessin loupe sur le cercle, pareil ligne en dessous*/
+    align-items: center;
+    transition: 0.4s;
+    color: white;/* couleur initiale loupe */
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .search-btn1 > i {
+    font-size: 13px; /* taille de la loupe*/
+  }
+  .search-txt1 {
+    border: none;
+    background: none;
+    outline: none;
+    float: left;
+    padding: 0;
+    color: white;
+    font-size: 14px, red; /* taille de la police dans la barre*/
+    transition: 0.4s;
+    line-height: 5px;
+    width: 0px;
+  }
+
+  /* fin du style pour la premiere barre de recherche*/
+
+  /* style de la deuxieme barre de recherche, juste position sur page change*/
+
+  .search-box2 {
+    position: absolute;
+    top: 10%;
+    left: 20%;
+    transform: translate(-50%, -50%);
+    background: #6cc699;
+    height: 25px; /* largeur de la barre de recherche*/
+    border-radius: 30px;
+    padding: 10px;
+  }
+  .search-box2:hover > .search-txt2 {
+    width: 180px; /* taille de la barre une fois etendue*/
+    padding: 6px; /* pareil*/
+  }
+  .search-box2:hover > .search-btn2 {
+    background: white;/* couleur du rond quand passe la souris dessus*/
+    color: black; /* couleur de la loupe quand passe souris dessus*/
+  }
+  .search-btn2 {
+    color: #eeeeee; /* jsp a quoi sert cette couleur*/
+    float: right;
+    width: 25px; /* taille du cercle contenant loupe, pareil ligne en dessous*/
+    height: 25px; 
+    border-radius: 50%;
+    background: #2f3640; /* couleur initiale du cercle*/
+    display: flex;
+    justify-content: center; /* centre le dessin loupe sur le cercle, pareil ligne en dessous*/
+    align-items: center;
+    transition: 0.4s;
+    color: white;/* couleur initiale loupe */
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .search-btn2 > i {
+    font-size: 13px; /* taille de la loupe*/
+  }
+  .search-txt2 {
+    border: none;
+    background: none;
+    outline: none;
+    float: left;
+    padding: 0;
+    font-size: 14px; /* taille de la police dans la barre*/
+
+    transition: 0.4s;
+    line-height: 5px;
+    width: 0px;
+  }
+
+  /* fin du style pour la deuxieme barre de recherche, qui est la meme*/
+
+/* style pour les classes*/
+
+.logo{
+    background-color: black;
+    padding: .5em;
+    border-radius: 1em;
+    width: 15.5%;
+    margin-top: 10px;
+    height:15vh;
+
+}
+/* classe de la premiere colone comprenant la barre de recherche, le tableau les la zone des moyenne*/
+
+.rechercheTab{
+    background-color: #ccfff2	;
+    border: 0.4mm solid #00664d; /* pour mettre des bords aux cases */
+    padding: .5em;
+    border-radius: 1em;
+    width: 99%;
+    margin-top: 10px;
+    height:10vh;
+}
+
+.tableau{
+    background-color: #ccfff2;
+    border: 0.4mm solid #00664d; /* pour mettre des bords aux cases */
+    padding: .5em;
+    border-radius: 1em;
+    width: 25.5%;
+    margin-top: 10px;
+    height:40vh;
+}
+
+.repertoireNote{
+    background-color: black;
+    padding: .5em;
+    border-radius: 1em;
+    width: 25.5%;
+    margin-top: 10px;
+    height:30vh;
+}
+/* classe de la deuxieme colone comprenant le graphique et les legendes  */
+
+.graphique{
+    background-color: green;
+    padding: .5em;
+    border-radius: 1em;
+    width: 25.5%;
+    margin-top: 10px;
+    margin-left: 10px;
+    height:30vh;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+}
+/* classe de la derniere colone avec clalendrier agenda et les info de elever rechercher */
+
+/* style pour les bordures du tableau*/
+
+      table {
+        border-collapse: collapse;
+      }
+      td,th {
+        padding: 10px;
+        border-bottom: 2px solid #00664d;
+        text-align: center;
+      }

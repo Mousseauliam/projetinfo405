@@ -2,13 +2,13 @@ DROP TABLE IF EXISTS etudiant;
 
 CREATE TABLE etudiant(
     Numero_etudiant integer primary key,
-    Nom varchar(20),
-    Prenom varchar(20),
+    Nom varchar(50),
+    Prenom varchar(50),
     Genre varchar(1),
     Groupe_de_TD varchar(1),
     Groupe_de_TP varchar(2),
-    Adresse_de_courriel varchar(50)
-    );
+    Adresse_de_courriel varchar(50),
+    Specialite varchar(5));
 
 DROP TABLE IF EXISTS sequence;
 
@@ -48,7 +48,7 @@ CREATE TABLE liaisonEtuCC(
 CREATE TABLE liaison_etu_act(
     Numero_etudiant integer,
     idActivite integer,
-    Date_rendu Date,
+    Date_rendu DATETIME,
     CONSTRAINT pk_liaison_etu_act PRIMARY KEY (Numero_etudiant,idActivite),
     CONSTRAINT fk_liaison_etu_act_etudiant FOREIGN KEY (Numero_etudiant) REFERENCES etudiant (Numero_etudiant),
     CONSTRAINT fk_liaison_etu_act_activite FOREIGN KEY (idActivite) REFERENCES activite (idActivite));
