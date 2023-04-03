@@ -23,6 +23,12 @@
             $dg = new DataGestion();
             $dg->toHTML();
         ?>
+        <div class="search-box2">
+            <input type="text" id="test" name="" class="search-txt2" placeholder="Tapez pour rechercher" onkeydown="searchFunction(event)" />
+            <a class="search-btn2" href="#">
+                <i class="fa fa-search" aria-hidden="true"></i>
+            </a>
+        </div>
 
         <h2> Lien avec la BD test </h2>
         <?php
@@ -40,6 +46,15 @@
             }
             echo "</ul>";
         ?>
+        <script>
+        function searchFunction(event) {
+            if (event.keyCode === 13) { // Vérifie si la touche Entrée est pressée
+            var searchTerm = document.getElementById("test").value;
+            alert("Vous avez recherché : " + searchTerm);
+            event.preventDefault(); // Empêche la soumission du formulaire
+            }
+        }
+        </script>
 
     </body>
 
