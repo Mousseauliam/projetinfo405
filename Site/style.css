@@ -1,5 +1,16 @@
 /* ficher pour le css du site */
+.coloneGauche{ 
+    background-color: rgb(0, 0, 255);
+    flex-flow: row wrap;
+    flex-basis:20%;
 
+}
+.coloneMilieu{
+    background-color: rgb(0, 0, 200);
+    flex-flow: row wrap;
+    flex-basis:40%;
+
+}
 .logo{
     background-color: rgb(0, 0, 0);
     padding: .5em;
@@ -40,6 +51,22 @@
 /* classe de la deuxieme colone comprenant le graphique et les legendes  */
 
 .graphique{
+    background-color: rgb(0, 200, 0);
+    padding: .5em;
+    border-radius: 1em;
+    width: 25.5%;
+    margin-top: 00px;
+    margin-left: 0px;
+    height:30vh;
+    position: absolute;
+    /*left: 50%;
+    top: 50%;*/
+}
+/* classe de la derniere colone avec clalendrier agenda et les info de elever rechercher */
+
+
+/* mes modifs
+.graphique{
     background-color: rgb(0, 255, 0);
     padding: .5em;
     border-radius: 1em;
@@ -48,8 +75,57 @@
     margin-left: 10px;
     height:30vh;
     position: absolute;
-    left: 50%;
-    top: 50%;
+    left: 500px;
+    top: 500px;
 }
-/* classe de la derniere colone avec clalendrier agenda et les info de elever rechercher */
 
+a#txt_haut_gauche{
+}
+
+a#txt_haut_droite{
+}
+
+.image{
+    width: 150px;
+}
+fin de mes modifs*/
+/*zone de teste*/
+
+.conteneur-flexible{
+    display: flex;
+    font-size: 20px;
+    background-color: transparent; 
+    box-sizing: border-box;
+    margin: 0px 0px;
+   
+    position:absolute;
+    top:0%;
+    left:0%;
+    right:0%;
+    bottom:0%;
+}
+.ligne{
+    flex-flow: row wrap;
+}
+.colonne{
+    flex-flow: column wrap;
+}
+.element-flexible{
+    flex-basis: 30%;
+    flex-grow: 0;
+    flex-shrink: 0;
+    background-color: #0DA; /*Vert*/
+    padding: 10px 0px;/*set la distance entre les bord du truc et sont contenue*/
+    text-align: center;
+    border: 2px solid green;
+    box-sizing: border-box;
+    margin: 0.5%;
+}
+
+.dim .element-flexible{
+    width: 100%;
+    height: 100%;
+}
+.ef30{
+    flex-basis: 37%;
+}
