@@ -16,11 +16,14 @@ SELECT nom,prenom,moyenne FROM (SELECT CASE WHEN moyenne<10 THEN Nom END as nom,
 
 --note en fonction de filliere
 $filliere
+SELECT AVG(Note) FROM liaisonEtuCC as cc JOIN etudiant as etu WHERE cc.Numero_etudiant=etu.Numero_etudiant AND Specialite= $filliere
 
 
 
 --info éléve
+
 SELECT * FROM etudiant where Nom=  AND Prenom =  ;
+
 --Nom et Prénom en variable
 
 
