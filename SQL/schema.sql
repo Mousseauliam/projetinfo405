@@ -2,13 +2,13 @@ DROP TABLE IF EXISTS etudiant;
 
 CREATE TABLE etudiant(
     Numero_etudiant integer primary key,
-    Nom varchar(20),
-    Prenom varchar(20),
+    Nom varchar(50),
+    Prenom varchar(50),
     Genre varchar(1),
     Groupe_de_TD varchar(1),
     Groupe_de_TP varchar(2),
-    Adresse_de_courriel varchar(50)
-    );
+    Adresse_de_courriel varchar(50),
+    Specialite varchar(5));
 
 DROP TABLE IF EXISTS sequence;
 
