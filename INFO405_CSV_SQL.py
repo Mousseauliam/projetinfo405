@@ -10,9 +10,9 @@ import os
 
 
 
-fichiercsv = "info405_projet_data_final_v4.csv"  ## à initialiser avec vos informations
+fichiercsv = "info405_projet_data.csv"  ## à initialiser avec vos informations
 fichiersql = "bdcsv.sql"                ## à initialiser avec vos informations
-chemin="C:/Users/liam/Documents/Polytech/Peip2/info_405/projetinfo405"
+chemin="C:/Users/joker/Documents/projetInfo405/projetinfo405"
 
 
 ## Types Mysql
@@ -24,15 +24,21 @@ string_types = ["CHAR", "VARCHAR", "BINARY", "VARBINARY", "BLOB", "TEXT", "ENUM"
 ## Exemple ci-après :
 
 ## Le nom qui sera donné à la table sql générée
-nomtable1 = "liaison_etu_act" ## à initialiser avec vos informations
+nomtable1 = "etudiant" ## à initialiser avec vos informations
 
 ## Définition des colonnes avec leur nom et leur type sql (cf. varaibles globales numeric_types et string_types
 ## IMPORTANT : les noms de colonnes doivent correspondre à ceux contenus dans le fichier json
 dicocolonnes1 = [{'nom': 'Numero_etudiant', 'type': 'integer'},
-             {'nom': 'S6_exo_date_rendu', 'type': 'Date'}] ## à initialiser avec vos informations
+             {'nom': 'Nom', 'type': 'varchar(50)'},
+             {'nom': 'Prenom', 'type': 'varchar(50)'},
+             {'nom': 'Genre', 'type': 'varchar(1)'},
+             {'nom': 'Groupe_de_TD', 'type': 'varchar(1)'},
+             {'nom': 'Groupe_de_TP', 'type': 'varchar(2)'},
+             {'nom': 'Adresse_de_courriel', 'type': 'varchar(50)'},
+             {'nom': 'Specialite', 'type': 'varchar(5)'},] ## à initialiser avec vos informations
 
 ## Les colonnes du fichier json que l'on souhaite extraire ## à initialiser avec vos informations
-colonnes1 = ["Numero_etudiant","S6_exo_date_rendu"]  ## doivent correspondre aux colonnes dans le fichier csv
+colonnes1 = ["Numero_etudiant","Nom","Prenom","Genre","Groupe_de_TD","Groupe_de_TP","Adresse_de_courriel","Specialite"]  ## doivent correspondre aux colonnes dans le fichier csv
 
 ## Les informations pour la création de la table regroupées dans un dictionnaire
 table1 = {'nomtable': nomtable1, 'dicocolonnes': dicocolonnes1, 'colonnes': colonnes1} ## à initialiser avec vos informations
