@@ -1,3 +1,6 @@
+<?php
+  include_once("LienBD.php");
+?>
 <!-- ficher pour l'html du site -->
 <!DOCTYPE html>
 <html lang="fr">
@@ -160,7 +163,21 @@
                 <td>22</td>                    <td>58704</td>
             </tr>
           </table>
+        <?php
+            
+         $connexionBD = new LienBD(); /* création d'une connexion avec la BD*/
 
+         $sql = "SELECT Nom,Prenom FROM etudiant ORDER BY Nom,Prenom;"; /* Préparation d'une requète*/
+         $resultat = $connexionBD->requeterMaBD($sql); /*lancement de la requête sur la BD et récupération du résultat*/
+          echo"$resultat";
+            /* affichage dans la page html des lignes contenus dans le résultat*/
+         echo "<ul>";
+         while ($row = $resultat->fetch_assoc()) {
+            //var_dump($row);
+            echo "<li> ". $row['nom'] ." ". $row['prenom']. "</li>";
+          }
+           echo "</ul>";
+        ?>
             </table>
   
         </div>
