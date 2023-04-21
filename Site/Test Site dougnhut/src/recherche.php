@@ -10,7 +10,7 @@
 </head>
 <body>
 	<!-- Crée une zone pour la recherche et afficher les résultats -->
-	<div id="resultats">
+	<div id="tableau">
 		<input type="text" id="search" onkeydown="searchFunction(event)" autofocus>
 	</div>
 	
@@ -24,12 +24,12 @@
 				
 				// Effectue une requête AJAX pour récupérer les résultats de la recherche en PHP
 				$.ajax({
-					url: "recherche.php", // Le fichier PHP qui effectue la recherche
+					url: "test.php", // Le fichier PHP qui effectue la recherche
 					method: "POST", // La méthode HTTP utilisée pour la requête
 					data: {searchTerm: searchTerm}, // Les données envoyées au serveur (le terme de recherche)
 					success: function(resultat) { // La fonction appelée lorsque la requête est terminée avec succès
 						if (resultat) { // Vérifie si le résultat de la recherche n'est pas vide
-							document.getElementById("resultats").innerHTML = resultat; // Affiche les résultats dans la zone prévue
+							document.getElementById("tableau").innerHTML = resultat; // Affiche les résultats dans la zone prévue
 						}
 					}
 				});

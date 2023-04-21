@@ -217,6 +217,7 @@
     color: black;
     /*width: 16%; /* Modifier la largeur de la table */
     margin:auto;
+    overflow-y: scroll;
 }
 
 .tableau td {
