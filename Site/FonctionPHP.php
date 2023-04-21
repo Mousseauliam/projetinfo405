@@ -11,9 +11,9 @@ class FonctionPHP
     function NomsPrenomsEtudiants() {
         $connexionBD = new LienBD();
         $sql = "SELECT Nom,Prenom FROM etudiant ORDER BY Nom,Prenom;"; 
-        $resultat = $connexionBD->requeterMaBD($sql); 
+        $result = $connexionBD->requeterMaBD($sql); 
         echo "<ul>";
-                while ($row = $resultat->fetch_assoc()) {
+                while ($row = $result->fetch_assoc()) {
                     //var_dump($row);
                     echo "<li> ". $row['Nom'] ." ". $row['Prenom']. "</li>";
                 }
@@ -24,9 +24,9 @@ class FonctionPHP
     function EtudiantsAvecMoyenne() {
         $connexionBD = new LienBD();
         $sql = "SELECT Nom,Prenom,Moyenne FROM (SELECT CASE WHEN moyenne>=10 THEN Nom END as nom,CASE WHEN moyenne>=10 THEN Prenom END as prenom,CASE WHEN moyenne>=10 THEN moyenne END as Moyenne FROM etudiant as etu JOIN (SELECT Numero_etudiant, AVG(Note) as moyenne FROM liaisonEtuCC GROUP BY Numero_etudiant) as test WHERE etu.Numero_etudiant=test.Numero_etudiant) a WHERE nom IS NOT NULL ORDER BY nom,prenom;"; 
-        $resultat = $connexionBD->requeterMaBD($sql); 
+        $result = $connexionBD->requeterMaBD($sql); 
         echo "<ul>";
-                while ($row = $resultat->fetch_assoc()) {
+                while ($row = $result->fetch_assoc()) {
                     //var_dump($row);
                     echo "<li> ". $row['Nom'] ." ". $row['Prenom']." ". $row['Moyenne'] ."</li>";
                 }
@@ -34,7 +34,7 @@ class FonctionPHP
                 $connexionBD->close();
     }
 
-    function RechercheNotes($recherhce) {
+    function TableauRecherche($recherhce) {
         $connexionBD = new LienBD();
         $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant WHERE prenom LIKE '$recherhce%' OR nom LIKE '$recherhce%') t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
         $result = $connexionBD->requeterMaBD($sql); 
@@ -48,10 +48,77 @@ class FonctionPHP
         }elseif ($result->num_rows == 0) {
             echo "Aucun résultat trouvé.";
         }
-        $connexionBD->close();
+    }
+    
+    function TableauTousEtudiants() {
+        $connexionBD = new LienBD();
+        $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant) t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
+        $result = $connexionBD->requeterMaBD($sql); 
+        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+            // Affichage des résultats sous forme de tableau HTML
+            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+                echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+            }
+            echo "</table>"; // Fermeture du tableau HTML
+        }elseif ($result->num_rows == 0) {
+            echo "Aucun résultat trouvé.";
+        }
+    }
+    
+    function TableauFilliere($filliere) {
+        $connexionBD = new LienBD();
+        $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant WHERE Specialite='$filliere') t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
+        $result = $connexionBD->requeterMaBD($sql); 
+        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+            // Affichage des résultats sous forme de tableau HTML
+            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+                echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+            }
+            echo "</table>"; // Fermeture du tableau HTML
+        }elseif ($result->num_rows == 0) {
+            echo "Aucun résultat trouvé.";
+        }
+    }
+    
+    function TableauTP($TP) {
+        $connexionBD = new LienBD();
+        $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant WHERE Groupe_de_TP='$TP') t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
+        $result = $connexionBD->requeterMaBD($sql); 
+        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+            // Affichage des résultats sous forme de tableau HTML
+            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+                echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+            }
+            echo "</table>"; // Fermeture du tableau HTML
+        }elseif ($result->num_rows == 0) {
+            echo "Aucun résultat trouvé.";
+        }
+    }
+
+    function TableauTD($TD) {
+        $connexionBD = new LienBD();
+        $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant WHERE Groupe_de_TD='$TD') t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
+        $result = $connexionBD->requeterMaBD($sql); 
+        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+            // Affichage des résultats sous forme de tableau HTML
+            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+                echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+            }
+            echo "</table>"; // Fermeture du tableau HTML
+        }elseif ($result->num_rows == 0) {
+            echo "Aucun résultat trouvé.";
+        }
     }
 }
-
 ?>
+
+
+
+
+
 
 
