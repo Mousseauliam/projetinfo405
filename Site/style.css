@@ -1,10 +1,11 @@
 
 /* style pour les classes*/
 
-.conteneur-flexible{/* conteuneur principal ne pas utiliser */
+/* conteneur principal ne pas utiliser */
+.conteneur-flexible{
   display: flex;
   font-size: 20px;
-  background-color: transparent; /* a mettre en transparant*/
+  background-color: transparent; /* a mettre en transparent*/
   box-sizing: border-box;
   margin: 0px 0px;
   position:absolute;
@@ -14,7 +15,8 @@
   right: 0%;
   bottom: 0%;
 }
-.conteneur-flexible2{ /* conteuneur pour les widget utile ne pas utiliser  */
+/* conteneur pour les widgets utile ne pas utiliser  */
+.conteneur-flexible2{ 
   display: flex;
   font-size: 60px;
   background-color: transparent; /* a mettre en transparant*/
@@ -27,8 +29,9 @@
   right: 0%;
   bottom: 0%;
 }
-/* classe pour placer le logo et la barre de recherche */
-.nuage{ /* classe pour le logo*/
+
+/* classe pour le logo*/
+.nuage{ 
   flex-basis: 15%;
   flex-grow: 0;
   flex-shrink: 0;
@@ -42,6 +45,7 @@
   position: relative;
 
 }
+/* classe pour la barre de recherche*/
 .barrederecherche{
   height:17vh;
   width: 15.5%;
@@ -54,14 +58,15 @@
   margin-top: 10px;
   margin-right:10px;
 
-  background-color: rgb(0, 151, 221);
+  background-color: #4da6ff;
   padding: .5em;
   border-radius: 1em;
   
   text-align: center;
   box-sizing: border-box;
 }
-/*placement des colone pour les widget*/
+
+/*placement des colone pour les widgets*/
 .agendacalendrier{
   height:78vh;
   width: 20%;
@@ -72,25 +77,25 @@
   position: relative;
   margin-left: 10px;
   
-
   background-color: transparent;
   padding: .5px;
   border-radius: .3em;
 
-  
   padding: 15px 0px;
   box-sizing: border-box;
 }
+/* classe pour l'agenda*/
 .agenda{
-  background-color: rgb(13, 200, 9);
+  background-color: #b3ffcc;
   padding: .5px;
   border-radius: .3em;
   width: 25hv;
   height:40vh;
   position: relative;
- 
+  border: 9px solid #009933;
 }
 
+/* classe pour le calendrier*/
 .calendrier{
   background-color: rgb(248, 26, 133);
   padding: .5px;
@@ -113,35 +118,39 @@
   position: relative;
   margin-left: 10px;
   
-
   background-color: transparent;
   padding: .5px;
   border-radius: .3em;
-  opacity:0.85;
   
   padding: 15px 0px;/*set la distance entre les bord du truc et sont contenue*/
   text-align: center;
   box-sizing: border-box;
 }
+
+/* classe pour le tableau avec les CC*/
 .tableau{
-  background-color: #f8d821;
+  background-color: #ffffb3;
   border: 0.4mm solid transparent; /* pour mettre des bords aux cases */
   padding: .5px;
   border-radius: .3em;
   width: 100.%;
   height:40vh;
- 
+  border: 9px solid #f8d821;
 }
+
+/* classe pour le tableau avec les infos des eleves*/
 .infoeleve{
-  background-color: #fb940f;
+  background-color: #ffd9b3;
   border: 0.4mm solid transparent; /* pour mettre des bords aux cases */
   padding: .5px;
   border-radius: .3em;
   width: 100.%;
   margin-top: 10px;
   height:27vh;
-
+  border: 9px solid #ff8533;
 }
+
+/* classe pour les graphiques*/
 .graphique{
   height:78vh;
   width: 35%;
@@ -154,10 +163,10 @@
   margin-top: 10px;
   margin-right:10px;
 
-  background-color: rgb(195, 107, 254);
+  background-color:#f2e6ff;
   padding: .5px;
   border-radius: .3em;
-  
+  border: 9px solid rgb(195, 107, 254);
   
   padding: 15px 0px;/*set la distance entre les bord du truc et sont contenue*/
   text-align: center;
@@ -167,8 +176,7 @@
 
 
 
-/* classe de la derniere colone avec clalendrier agenda et les info de elever rechercher */
-
+/* classe de la derniere colone avec calendrier agenda et les infos des eleves rechercher */
 
 *{
   font-family: 'DM Sans', sans-serif;
@@ -198,10 +206,10 @@
 
 }
 .calendrier h2{
-  color : #0033cc;
+  color : #ffffff;
   font-weight: bold;
   font-size: 20px;
-
+margin-left: 60px;
 }
 
 
@@ -213,10 +221,11 @@
 
 .tableau table {
     border-collapse: collapse;
-    background: white;
+    background: transparent;
     color: black;
     /*width: 16%; /* Modifier la largeur de la table */
     margin:auto;
+    overflow-y: scroll;
 }
 
 .tableau td {
@@ -226,21 +235,17 @@
 }
 
 .tableau th {
-  background-color: #668cff;
-  color: white;
+  border-bottom: 2px solid black;
   font-weight: normal; /* Ajouter la propriété font-weight pour enlever la mise en gras */
   font-size: 15px;
   padding:5px;
-
-
+  text-align: center;
+  font-weight: bold;
 }
 .tableau h2{
-  color : #0033cc;
   font-weight: bold;
   font-size: 20px;
-
 }
-
 
 @media screen and (max-width: 600px) {
   table {
@@ -256,6 +261,31 @@
   }
   }
 
+
+
+/*tableau avec les informations par eleves*/
+  .infoeleve table{
+
+    border-collapse: collapse;
+    background: transparent;
+    color: black;
+    margin:auto;
+    margin-top:10%;
+    overflow-y: scroll;
+}
+
+.infoeleve td {
+  text-align: center; /* Ajouter la propriété text-align pour centrer les numéros */
+  font-size: 15px;
+}
+
+.infoeleve th {
+  border-bottom: 2px solid black;
+  color: black;
+  font-weight: bold; /* Ajouter la propriété font-weight pour enlever la mise en gras */
+  font-size: 15px;
+  padding:7px;
+}
 
 
    /* style bouton*/
@@ -290,11 +320,11 @@
     margin-top: 80%;
     background-color: white; 
     color: black; 
-    border: 2px solid #4CAF50;
+    border: 2px solid #660099;
   }
   
   .button1:hover {
-    background-color: #4CAF50;
+    background-color: #9900e6;
     color: white;
   }
   
@@ -302,11 +332,11 @@
   margin-top: 80%;
     background-color: white; 
     color: black; 
-    border: 2px solid #008CBA;
+    border: 2px solid #660099;
   }
   
   .button2:hover {
-    background-color: #008CBA;
+    background-color: #9900e6;
     color: white;
   }
 
@@ -322,24 +352,57 @@
       transition-duration: 0.2s;
       cursor: pointer;
       border-radius: 0px;
+      border-radius: 20px;
 
     }
-
+/* boutons des SNI et des groupes associés*/
   .button3 {
         background-color: white; 
         color: black; 
-        border: 2px solid rgb(0, 151, 221);
+        border: 2px solid #b3d9ff; /*couleur des contours des boutons*/
       }
       
       .button3:hover {
-        background-color:rgb(0, 151, 221);
-        color: white;
+        background-color:#99ccff; /*couleur quand passe souris dessus*/
+        color: white; /*couleur écriture quand passe souris*/
       }
 
+
+/* boutons des IDU et des groupes associés*/
+      .button4 {
+        background-color: white; 
+        color: black; 
+        border: 2px solid #b3d9ff; /*couleur des contours des boutons*/
+      }
+      
+      .button4:hover {
+        background-color:#0073e6; /*couleur quand passe souris dessus*/
+        color: white; /*couleur écriture quand passe souris*/
+      }
+
+/* boutons de Tous les élèves*/
+      .button5 {
+        background-color: white; 
+        color: black; 
+        border: 2px solid #b3d9ff; /*couleur des contours des boutons*/
+      }
+      
+      .button5:hover {
+        background-color:#0066cc; /*couleur quand passe souris dessus*/
+        color: white; /*couleur écriture quand passe souris*/
+      }
+
+
+
+
+      /* espace entre les boutons Tous les eleves et SNI*/
+    .space {
+        width :400px;
+        height : auto;
+        display : inline-block ;
+
+      }
   
-
-
-
 
 
   /* style pour la barre de recherche sous menu filiere*/
@@ -351,10 +414,10 @@ body {
 }
 .search-box1 {
   position: absolute;
-  top: 15%;
-  left: 46%;
+  top: 68%;
+  left: 20%;
   transform: translate(-50%, -50%);
-  background: #00a08d;
+  background: #0059b3;
   height: 25px; /* largeur de la barre de recherche*/
   border-radius: 30px;
   padding: 10px;
@@ -368,7 +431,7 @@ body {
   color: black; /* couleur de la loupe quand passe souris dessus*/
 }
 .search-btn1 {
-  color: #eeeeee; /* jsp a quoi sert cette couleur*/
+  color: #eeeeee; 
   float: right;
   width: 25px; /* taille du cercle contenant loupe, pareil ligne en dessous*/
   height: 25px; 
@@ -392,7 +455,7 @@ body {
   float: left;
   padding: 0;
   color: white;
-  font-size: 14px; /* taille de la police dans la barre*/
+  font-size: 14.5px; /* taille de la police dans la barre*/
   transition: 0.4s;
   line-height: 5px;
   width: 0px;
@@ -405,15 +468,15 @@ body {
 .search-box2 {
   position:absolute;
   top: 65%;
-  left: 20%;
+  left: 50%;
   transform: translate(-50%, -50%);
-  background: #6cc699;
+  background: #ff6600;
   height: 25px; /* largeur de la barre de recherche*/
   border-radius: 30px;
   padding: 10px;
 }
 .search-box2:hover > .search-txt2 {
-  width: 180px; /* taille de la barre une fois etendue*/
+  width: 200px; /* taille de la barre une fois etendue*/
   padding: 6px; /* pareil*/
 }
 .search-box2:hover > .search-btn2 {
@@ -421,7 +484,7 @@ body {
   color: black; /* couleur de la loupe quand passe souris dessus*/
 }
 .search-btn2 {
-  color: #eeeeee; /* jsp a quoi sert cette couleur*/
+  color: #eeeeee; 
   float: right;
   width: 25px; /* taille du cercle contenant loupe, pareil ligne en dessous*/
   height: 25px; 
@@ -445,11 +508,15 @@ body {
   outline: none;
   float: left;
   padding: 0;
-  font-size: 14px; /* taille de la police dans la barre*/
-
+  font-size: 14.5px; /* taille de la police dans la barre*/
+  color: white;
   transition: 0.4s;
   line-height: 5px;
   width: 0px;
 }
 
+
+p {  
+  font-size: 16px;
+}
     
