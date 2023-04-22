@@ -40,7 +40,7 @@ class FonctionPHP
         $result = $connexionBD->requeterMaBD($sql); 
         if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
             // Affichage des résultats sous forme de tableau HTML
-            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            echo "<table><tr><th>Nom</th><th>Prénom</th><th>Moyenne</th><th>Note CC1</th><th>Note CC2</th><th>Note CC3</th></tr>";
             while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
                 echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
             }
