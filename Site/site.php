@@ -25,23 +25,25 @@
     
     <div class="barrederecherche">
         <div>
-            <button class="buttonn button5">Tous les élèves </button>
-            <div class="space"></div>
-            <button class="buttonn button3">SNI </button>
-            <button class="buttonn button3">E </button>
-            <button class="buttonn button3">D </button>
-            <button class="buttonn button3">E1 </button>
-            <button class="buttonn button3">E2 </button>
-            <button class="buttonn button3">D1 </button>
-            <button class="buttonn button3">D2 </button>
-
+            <form action="site.php" method="POST">
+                <button type="submit" name="action" value="Tous" class="buttonn button5">Tous les élèves </button>
+                <div class="space"></div>
+                <button type="submit" name="action" value="SNI" class="buttonn button3">SNI </button>
+                <button type="submit" name="action" value="E" class="buttonn button3">E </button>
+                <button type="submit" name="action" value="D" class="buttonn button3">D </button>
+                <button type="submit" name="action" value="E1" class="buttonn button3">E1 </button>
+                <button type="submit" name="action" value="E2" class="buttonn button3">E2 </button>
+                <button type="submit" name="action" value="D1" class="buttonn button3">D1 </button>
+                <button type="submit" name="action" value="D2" class="buttonn button3">D2 </button>
+            </form>
         </div>
         <div class="space"></div>
-        <button class="buttonn button4">IDU </button>
-        <button class="buttonn button4">G </button>
-        <button class="buttonn button4">G1 </button>
-        <button class="buttonn button4">G2 </button>
-       
+        <form action="site.php" method="POST">
+            <button type="submit" name="action" value="IDU" class="buttonn button4">IDU </button>
+            <button type="submit" name="action" value="G" class="buttonn button4">G </button>
+            <button type="submit" name="action" value="G1" class="buttonn button4">G1 </button>
+            <button type="submit" name="action" value="G2" class="buttonn button4">G2 </button>
+        </form>
         <div class="search-box1">
             <form method="GET" action="site.php">
                 <input type="text" id="search1" name="search" onkeydown="searchFunction(event, 'search1')">
@@ -155,6 +157,19 @@
                         $searchTerm = "";
                     }
                     $res = $rech->TableauRecherche($searchTerm);
+                
+                    if (isset($_POST['action'])) {
+                        $valeurBouton = $_POST['action'];
+                        if ($valeurBouton == 'SNI' || $valeurBouton == 'IDU') {
+                            $res = $rech->TableauFilliere($valeurBouton);
+                        } elseif ($valeurBouton == 'E' || $valeurBouton == 'D' || $valeurBouton == 'G') {
+                            $res = $rech->TableauTD($valeurBouton);
+                        } elseif ($valeurBouton == 'E1' || $valeurBouton == 'E2' || $valeurBouton == 'D1' || $valeurBouton == 'D2' || $valeurBouton == 'G1' || $valeurBouton == 'G2') {
+                            $res = $rech->TableauTP($valeurBouton);
+                        } elseif ($valeurBouton == 'Tous') {
+                            $res = $rech->TableauTousEtudiants($valeurBouton);
+                        }
+                    }
                 ?>
             </div>
             <div class="infoeleve" id="infoeleve">
@@ -169,20 +184,22 @@
                 </div>  
                 <?php
                     $rech = new FonctionPHP();
-                    if (isset($_GET['search'])) {
+                    if (isset($_GET['search2'])) {
                         $searchTerm = $_GET['search2'];
                     }else{
                         $searchTerm = "";
                     }
-                    $res = $rech->TableauTousEtudiants($searchTerm);
+                    $res = $rech->TableauTD($searchTerm);
                 ?>
             </div>
         </div>
 
 
         <div class="graphique">
-            <button class="button button1">Rendus des activités </button>
-            <button class="button button2">Notes </button>
+            <form action="site.php" method="POST">
+                <button type="submit" class="button button1" value="Rendus des activités">Rendus des activités </button>
+                <button type="submit" class="button button2" value="Notes">Notes </button>
+            </form>
         </div>
 
     </div>
