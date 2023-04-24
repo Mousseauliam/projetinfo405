@@ -113,8 +113,88 @@ class FonctionPHP
             echo "Aucun résultat trouvé.";
         }
     }
+
+    function TableauInfoEleve($recherche){
+        $connexionBD = new LienBD();
+        $sql = "SELECT * FROM etudiant WHERE prenom LIKE '$recherche%' OR nom LIKE '$recherche%' ORDER BY nom,prenom";
+        
+		$result = $connexionBD->requeterMaBD($sql); // Exécution de la requête
+		if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+			// Affichage des résultats sous forme de tableau HTML
+			echo "<table><tr><th>Nom</th><th>Prénom</th><th>Num etudiant</th><th>Genre</th><th>Groupe TD</th><th>Groupe TD</th><th>Adresse mail</th><th>Specialité</th></tr>";
+			while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+				echo "<tr><td>".$row["Nom"]."</td><td>".$row["Prenom"]."</td><td>".$row["Numero_etudiant"]."</td><td>".$row["Genre"]."</td><td>".$row["Groupe_de_TD"]."</td><td>".$row["Groupe_de_TP"]."</td><td>".$row["Adresse_de_courriel"]."</td><td>".$row["Specialite"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+			 }
+			echo "</table>"; // Fermeture du tableau HTML
+		}elseif ($result->num_rows == 0) {
+			echo "Aucun résultat trouvé.";
+		}
+    }
+
+    function TableauInfoFilliere($filliere){
+        $connexionBD = new LienBD();
+        $sql = "SELECT * FROM etudiant WHERE Specialite='$filliere' ORDER BY nom,prenom";
+		$result = $connexionBD->requeterMaBD($sql); // Exécution de la requête
+		if ($result->num_rows > 0) { // Vérification qu'au moins une ligne de résultat a été retournée
+			// Affichage des résultats sous forme de tableau HTML
+			echo "<table><tr><th>Nom</th><th>Prénom</th><th>Num etudiant</th><th>Genre</th><th>Groupe TD</th><th>Groupe TD</th><th>Adresse mail</th><th>Specialité</th></tr>";
+			while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+				echo "<tr><td>".$row["Nom"]."</td><td>".$row["Prenom"]."</td><td>".$row["Numero_etudiant"]."</td><td>".$row["Genre"]."</td><td>".$row["Groupe_de_TD"]."</td><td>".$row["Groupe_de_TP"]."</td><td>".$row["Adresse_de_courriel"]."</td><td>".$row["Specialite"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+			 }
+			echo "</table>"; // Fermeture du tableau HTML
+		}elseif ($result->num_rows == 0) {
+			echo "Aucun résultat trouvé.";
+		}
+    }
+
+    function TableauInfoTD($TD){
+        $connexionBD = new LienBD();
+        $sql = "SELECT * FROM etudiant WHERE Groupe_de_TD='$TD' ORDER BY nom,prenom";
+		$result = $connexionBD->requeterMaBD($sql); // Exécution de la requête
+		if ($result->num_rows > 0) { // Vérification qu'au moins une ligne de résultat a été retournée
+			// Affichage des résultats sous forme de tableau HTML
+			echo "<table><tr><th>Nom</th><th>Prénom</th><th>Num etudiant</th><th>Genre</th><th>Groupe TD</th><th>Groupe TD</th><th>Adresse mail</th><th>Specialité</th></tr>";
+			while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+				echo "<tr><td>".$row["Nom"]."</td><td>".$row["Prenom"]."</td><td>".$row["Numero_etudiant"]."</td><td>".$row["Genre"]."</td><td>".$row["Groupe_de_TD"]."</td><td>".$row["Groupe_de_TP"]."</td><td>".$row["Adresse_de_courriel"]."</td><td>".$row["Specialite"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+			 }
+			echo "</table>"; // Fermeture du tableau HTML
+		}elseif ($result->num_rows == 0) {
+			echo "Aucun résultat trouvé.";
+		}
+    }
+
+    function TableauInfoTP($TP){
+        $connexionBD = new LienBD();
+        $sql = "SELECT * FROM etudiant WHERE Groupe_de_TP='$TP' ORDER BY nom,prenom";
+		$result = $connexionBD->requeterMaBD($sql); // Exécution de la requête
+		if ($result->num_rows > 0) { // Vérification qu'au moins une ligne de résultat a été retournée
+			// Affichage des résultats sous forme de tableau HTML
+			echo "<table><tr><th>Nom</th><th>Prénom</th><th>Num etudiant</th><th>Genre</th><th>Groupe TD</th><th>Groupe TD</th><th>Adresse mail</th><th>Specialité</th></tr>";
+			while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+				echo "<tr><td>".$row["Nom"]."</td><td>".$row["Prenom"]."</td><td>".$row["Numero_etudiant"]."</td><td>".$row["Genre"]."</td><td>".$row["Groupe_de_TD"]."</td><td>".$row["Groupe_de_TP"]."</td><td>".$row["Adresse_de_courriel"]."</td><td>".$row["Specialite"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+			 }
+			echo "</table>"; // Fermeture du tableau HTML
+		}elseif ($result->num_rows == 0) {
+			echo "Aucun résultat trouvé.";
+		}
+    }
+
+    function TableauInfoTousEtudiants(){
+        $connexionBD = new LienBD();
+        $sql = "SELECT * FROM etudiant ORDER BY nom,prenom";
+		$result = $connexionBD->requeterMaBD($sql); // Exécution de la requête
+		if ($result->num_rows > 0) { // Vérification qu'au moins une ligne de résultat a été retournée
+			// Affichage des résultats sous forme de tableau HTML
+			echo "<table><tr><th>Nom</th><th>Prénom</th><th>Num etudiant</th><th>Genre</th><th>Groupe TD</th><th>Groupe TD</th><th>Adresse mail</th><th>Specialité</th></tr>";
+			while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
+				echo "<tr><td>".$row["Nom"]."</td><td>".$row["Prenom"]."</td><td>".$row["Numero_etudiant"]."</td><td>".$row["Genre"]."</td><td>".$row["Groupe_de_TD"]."</td><td>".$row["Groupe_de_TP"]."</td><td>".$row["Adresse_de_courriel"]."</td><td>".$row["Specialite"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
+			 }
+			echo "</table>"; // Fermeture du tableau HTML
+		}elseif ($result->num_rows == 0) {
+			echo "Aucun résultat trouvé.";
+		}
+    }
 }
-?>
 
 
 

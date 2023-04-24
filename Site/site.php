@@ -189,7 +189,20 @@
                     }else{
                         $searchTerm = "";
                     }
-                    $res = $rech->TableauTD($searchTerm);
+                    $res = $rech->TableauInfoEleve($searchTerm);
+
+                    if (isset($_POST['action'])) {
+                        $valeurBouton = $_POST['action'];
+                        if ($valeurBouton == 'SNI' || $valeurBouton == 'IDU') {
+                            $res = $rech->TableauInfoFilliere($valeurBouton);
+                        } elseif ($valeurBouton == 'E' || $valeurBouton == 'D' || $valeurBouton == 'G') {
+                            $res = $rech->TableauInfoTD($valeurBouton);
+                        } elseif ($valeurBouton == 'E1' || $valeurBouton == 'E2' || $valeurBouton == 'D1' || $valeurBouton == 'D2' || $valeurBouton == 'G1' || $valeurBouton == 'G2') {
+                            $res = $rech->TableauInfoTP($valeurBouton);
+                        } elseif ($valeurBouton == 'Tous') {
+                            $res = $rech->TableauInfoTousEtudiants();
+                        }
+                    }
                 ?>
             </div>
         </div>
