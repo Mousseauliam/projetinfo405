@@ -38,7 +38,7 @@ class FonctionPHP
         $connexionBD = new LienBD();
         $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant WHERE prenom LIKE '$recherhce%' OR nom LIKE '$recherhce%') t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
         $result = $connexionBD->requeterMaBD($sql); 
-        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+        if ($result->num_rows > 0 and $result->num_rows < 70) { // Vérification qu'au moins une ligne de résultat a été retournée
             // Affichage des résultats sous forme de tableau HTML
             echo "<table><tr><th>Nom</th><th>Prénom</th><th>Moyenne</th><th>Note CC1</th><th>Note CC2</th><th>Note CC3</th></tr>";
             while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
@@ -54,9 +54,9 @@ class FonctionPHP
         $connexionBD = new LienBD();
         $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant) t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
         $result = $connexionBD->requeterMaBD($sql); 
-        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+        if ($result->num_rows > 0 and $result->num_rows < 70) { // Vérification qu'au moins une ligne de résultat a été retournée
             // Affichage des résultats sous forme de tableau HTML
-            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            echo "<table><tr><th>Nom</th><th>Prénom</th><th>Moyenne</th><th>Note CC1</th><th>Note CC2</th><th>Note CC3</th></tr>";
             while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
                 echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
             }
@@ -70,9 +70,9 @@ class FonctionPHP
         $connexionBD = new LienBD();
         $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant WHERE Specialite='$filliere') t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
         $result = $connexionBD->requeterMaBD($sql); 
-        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+        if ($result->num_rows > 0) { // Vérification qu'au moins une ligne de résultat a été retournée
             // Affichage des résultats sous forme de tableau HTML
-            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            echo "<table><tr><th>Nom</th><th>Prénom</th><th>Moyenne</th><th>Note CC1</th><th>Note CC2</th><th>Note CC3</th></tr>";
             while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
                 echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
             }
@@ -86,9 +86,9 @@ class FonctionPHP
         $connexionBD = new LienBD();
         $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant WHERE Groupe_de_TP='$TP') t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
         $result = $connexionBD->requeterMaBD($sql); 
-        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+        if ($result->num_rows > 0 and $result->num_rows < 70) { // Vérification qu'au moins une ligne de résultat a été retournée
             // Affichage des résultats sous forme de tableau HTML
-            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            echo "<table><tr><th>Nom</th><th>Prénom</th><th>Moyenne</th><th>Note CC1</th><th>Note CC2</th><th>Note CC3</th></tr>";
             while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
                 echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
             }
@@ -102,9 +102,9 @@ class FonctionPHP
         $connexionBD = new LienBD();
         $sql = "SELECT t1.nom, t1.prenom, AVG(t2.Note) as moyenne, MAX(CASE WHEN t2.idControle = 1 THEN t2.note END) AS note1, MAX(CASE WHEN t2.idControle = 2 THEN t2.note END) AS note2, MAX(CASE WHEN t2.idControle = 3 THEN t2.note END) AS note3 FROM (SELECT nom,prenom,Numero_etudiant FROM etudiant WHERE Groupe_de_TD='$TD') t1 JOIN liaisonEtuCC t2 ON t1.Numero_etudiant = t2.Numero_etudiant GROUP BY t1.nom, t1.prenom;"; 
         $result = $connexionBD->requeterMaBD($sql); 
-        if ($result->num_rows > 0 and $result->num_rows < 60) { // Vérification qu'au moins une ligne de résultat a été retournée
+        if ($result->num_rows > 0 and $result->num_rows < 70) { // Vérification qu'au moins une ligne de résultat a été retournée
             // Affichage des résultats sous forme de tableau HTML
-            echo "<table><tr><th>Nom</th><th>Prénom</th></tr>";
+            echo "<table><tr><th>Nom</th><th>Prénom</th><th>Moyenne</th><th>Note CC1</th><th>Note CC2</th><th>Note CC3</th></tr>";
             while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
                 echo "<tr><td>".$row["nom"]."</td><td>".$row["prenom"]."</td><td>".$row["moyenne"]."</td><td>".$row["note1"]."</td><td>".$row["note2"]."</td><td>".$row["note3"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
             }
