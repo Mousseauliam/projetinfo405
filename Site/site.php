@@ -14,6 +14,7 @@
         <link rel = "stylesheet" href ="style.css"   />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" /> <import du dessin de la loupe>
             <html lang ="fr">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <!-- ficher pour l'html du site -->
 
@@ -209,10 +210,80 @@
 
 
         <div class="graphique">
-            <form action="site.php" method="POST">
-                <button type="submit" class="button button1" value="Rendus des activités">Rendus des activités </button>
-                <button type="submit" class="button button2" value="Notes">Notes </button>
-            </form>
+            <canvas id="myChart"></canvas>
+            <button class="button1"onclick="Note()">Rendus des activités </button>
+            <button onclick="Act()">Note </button>
+            <script>
+                var data = {
+                    labels: ["Notes au dessus de la moyenne", "Notes en dessou de la moyenne", "Notes non rendu"],
+                    datasets: [{
+                        label: "Graph",
+                        data: [12, 19, 3],
+                        backgroundColor: [
+                            "rgb(255, 99, 132)",
+                            "rgb(54, 162, 235)",
+                            "rgb(255, 205, 86)"
+                        ],
+                        hoverOffset: 4
+                    }]
+                };
+
+                var options = {
+                    cutoutPercentage: 50,
+	                responsive: false
+                };
+
+                var ctx = document.getElementById("myChart").getContext("2d");
+                var myDoughnutChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: data,
+                    options: options
+                });
+
+                function Note() {
+                    <?php
+		                $conn = new LienBD();
+                        $sql = "SELECT
+                        COUNT(CASE WHEN Note >= 10 THEN 1 END) AS sup,
+                        COUNT(CASE WHEN Note < 10 AND note IS NOT NULL THEN 1 END) AS inf,
+                        COUNT(CASE WHEN Note IS NULL THEN 1 END) AS nul
+                      FROM
+                        liaisonEtuCC;";
+		                $result = $conn->requeterMaBD($sql);
+                        if ($result->num_rows > 0 and $result->num_rows < 60) { 
+                            while($row = $result->fetch_assoc()) {
+                                $sup = $row['sup'];
+                                $inf = $row['inf'];
+                                $nul = $row['nul'];
+                            }
+                        echo"myDoughnutChart.data.datasets[0].data = [$sup,$inf,$nul];";
+                        echo"myDoughnutChart.update();";
+                        }elseif ($result->num_rows == 0) {
+                            echo "Aucun résultat trouvé.";
+                        }
+                    ?>
+                }
+                
+                function Act() {
+                    <?php
+		                $conn = new LienBD();
+                        $sql = "SELECT COUNT(CASE WHEN liai.Date_rendu<seq.Date_limite AND liai.Date_rendu IS NOT NULL THEN 1 END) as ok,COUNT(CASE WHEN liai.Date_rendu>seq.Date_limite AND liai.Date_rendu IS NOT NULL THEN 1 END) as retard, COUNT(CASE WHEN liai.Date_rendu IS NULL THEN 1 END) as nul FROM liaison_etu_act liai JOIN activite act ON liai.idActivite=act.idActivite JOIN sequence seq ON act.Numero_sequence=seq.Numero_sequence;";
+		                $result = $conn->requeterMaBD($sql);
+                        if ($result->num_rows > 0 and $result->num_rows < 60) { 
+                            while($row = $result->fetch_assoc()) {
+                                $ok = $row['ok'];
+                                $ret = $row['retard'];
+                                $nul = $row['nul'];
+                            }
+                        echo"myDoughnutChart.data.datasets[0].data = [$ok,$ret,$nul];";
+                        echo"myDoughnutChart.update();";
+                        }elseif ($result->num_rows == 0) {
+                            echo "Aucun résultat trouvé.";
+                        }
+                    ?>
+                
+                }
+            </script>
         </div>
 
     </div>
