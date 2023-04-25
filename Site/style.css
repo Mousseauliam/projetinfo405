@@ -219,13 +219,16 @@ margin-left: 60px;
   padding: 0px;
 }
 
+.tableau {
+  max-height: 400px;
+  overflow-y: auto;
+}
 .tableau table {
     border-collapse: collapse;
     background: transparent;
     color: black;
     /*width: 16%; /* Modifier la largeur de la table */
     margin:auto;
-    overflow-y: scroll;
 }
 
 .tableau td {
@@ -264,14 +267,18 @@ margin-left: 60px;
 
 
 /*tableau avec les informations par eleves*/
-  .infoeleve table{
+.infoeleve{
+  max-height: 250px;
+  overflow-y: auto;
+}
 
-    border-collapse: collapse;
-    background: transparent;
-    color: black;
-    margin:auto;
-    margin-top:10%;
-    overflow-y: scroll;
+ .infoeleve table{
+
+  border-collapse: collapse;
+  background: transparent;
+  color: black;
+  margin:auto;
+  margin-top:10%;
 }
 
 .infoeleve td {
