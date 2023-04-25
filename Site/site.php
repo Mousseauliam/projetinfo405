@@ -46,7 +46,7 @@
         </form>
         <div class="search-box1">
             <form method="GET" action="site.php">
-                <input type="text" id="search1" name="search" onkeydown="searchFunction(event, 'search1')">
+                <input class="search-box1" type="text" id="search1" name="search" onkeydown="searchFunction(event, 'search1')" placeholder="Rechercher un élève...">
             </form>
             <a class="search-btn1" href="#">
               <i class="fa fa-search" aria-hidden="true"></i>
@@ -173,19 +173,11 @@
                 ?>
             </div>
             <div class="infoeleve" id="infoeleve">
-                <div class="search-box2">
-                    <form method="GET" action="site.php">
-                        <input type="text" id="search2" name="search2" onkeydown="searchFunction(event, 'search2')" >
-                    </form>
-                    <a class="search-btn2" href="#">
-                        <i class="fa fa-search" aria-hidden="true"></i>
-                    </a>
-                  
-                </div>  
+                
                 <?php
                     $rech = new FonctionPHP();
-                    if (isset($_GET['search2'])) {
-                        $searchTerm = $_GET['search2'];
+                    if (isset($_GET['search'])) {
+                        $searchTerm = $_GET['search'];
                     }else{
                         $searchTerm = "";
                     }
