@@ -41,8 +41,10 @@
             </a>
           </div>
         </div> -->
+            
         <div class="search-box2">
             <form method="GET" action="test.php">
+            <input type="text" name="" class="search-txt2" placeholder="Tapez pour rechercher" />
                 <input type="text" id="test" name="search" autofocus>
             </form>
             <a class="search-btn2" href="#">
