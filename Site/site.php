@@ -22,7 +22,7 @@
 <body>
     <div class="conteneur-flexible "> <!--detremine la place que va prendre la barre de recherche et le logo-->
         
-            <img class ="nuage" src="logoSite.jpg"/>  <!--place du logo ne pas toucher pour le java script--> 
+            <img class ="nuage" src="images/logoSite.jpg" alt="logo"/>  <!--place du logo ne pas toucher pour le java script--> 
     
     <div class="barrederecherche">
         <div>
@@ -206,7 +206,7 @@
 
         <div class="graphique">
         <div class="posgraphique">
-            <canvas id="myChart" width="350" height="350" style="margin-left:20%" ></canvas>
+            <canvas id="myChart" width="350" height="450" style="margin:auto" ></canvas>
             <button class="button button1" onclick="Note()">Rendus des activités </button>
             <button class="button button1" onclick="Act()">Note </button>
             
