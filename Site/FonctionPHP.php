@@ -46,7 +46,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
     
@@ -62,7 +62,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
     
@@ -78,7 +78,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
     
@@ -94,7 +94,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
 
@@ -110,7 +110,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
 
@@ -127,7 +127,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 
@@ -143,7 +143,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 
@@ -159,7 +159,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 
@@ -175,7 +175,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 
@@ -185,13 +185,13 @@ class FonctionPHP
 		$result = $connexionBD->requeterMaBD($sql); // Exécution de la requête
 		if ($result->num_rows > 0) { // Vérification qu'au moins une ligne de résultat a été retournée
 			// Affichage des résultats sous forme de tableau HTML
-			echo "<table><tr><th>Nom</th><th>Prénom</th><th>Num etudiant</th><th>Genre</th><th>Groupe TD</th><th>Groupe TP</th><th>Adresse mail</th><th>Specialité</th></tr>";
+			echo "<table><tr><th>Nom</th><th>Prénom</th><th>Num etudiant</th><th>Genre</th><th>Groupe TD</th><th>Groupe TD</th><th>Adresse mail</th><th>Specialité</th></tr>";
 			while($row = $result->fetch_assoc()) { // Boucle pour parcourir tous les résultats un par un
 				echo "<tr><td>".$row["Nom"]."</td><td>".$row["Prenom"]."</td><td>".$row["Numero_etudiant"]."</td><td>".$row["Genre"]."</td><td>".$row["Groupe_de_TD"]."</td><td>".$row["Groupe_de_TP"]."</td><td>".$row["Adresse_de_courriel"]."</td><td>".$row["Specialite"]."</td></tr>"; // Affichage des résultats dans une ligne de tableau HTML
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 }
