@@ -5,11 +5,11 @@
 .conteneur-flexible{
   display: flex;
   font-size: 20px;
-  background-color: transparent; /* a mettre en transparent*/
+  background-color: transparent; 
   box-sizing: border-box;
   margin: 0px 0px;
   position:absolute;
-  height: 100vh;
+  height: 20vh;
   top:0%;
   left:0%;
   right: 0%;
@@ -19,7 +19,7 @@
 .conteneur-flexible2{ 
   display: flex;
   font-size: 60px;
-  background-color: transparent; /* a mettre en transparant*/
+  background-color: transparent;
   box-sizing: border-box;
   margin: 0px 0px;
   position:absolute;
@@ -35,13 +35,12 @@
   flex-basis: 15%;
   flex-grow: 0;
   flex-shrink: 0;
-  background-color: black;
   padding: .5em;
   border-radius: 1em;
-  width: 15.5%;
-  margin-top: 10px;
+  width: 15.5%; 
+  margin-top: 0px;
   margin-left:10px ;
-  height:15vh;
+  height:17vh;
   position: relative;
 
 }
@@ -58,7 +57,8 @@
   margin-top: 10px;
   margin-right:10px;
 
-  background-color: #4da6ff;
+  border: 9px solid #4da6ff;
+  background-color: #85c2ff;
   padding: .5em;
   border-radius: 1em;
   
@@ -97,7 +97,8 @@
 
 /* classe pour le calendrier*/
 .calendrier{
-  background-color: rgb(248, 26, 133);
+  background-color: rgb(252, 99, 173);
+  border: 9px solid rgb(248, 26, 133);
   padding: .5px;
   border-radius: .3em;
   width: 100.;
@@ -130,11 +131,10 @@
 /* classe pour le tableau avec les CC*/
 .tableau{
   background-color: #ffffb3;
-  border: 0.4mm solid transparent; /* pour mettre des bords aux cases */
   padding: .5px;
   border-radius: .3em;
   width: 100.%;
-  height:40vh;
+  height:22.5vh;
   border: 9px solid #f8d821;
 }
 
@@ -173,6 +173,25 @@
   box-sizing: border-box;
 }
 
+/* classe pour la postions des graphiques*/
+.posgraphique{
+  height:70%;
+  width: 100%;
+  flex-basis: 20%;
+  flex-grow: 25;
+  flex-shrink: 0;
+
+  position: relative;
+  margin-left: 0;
+  margin-top: 10px;
+  margin-right:10px;
+  
+  
+  padding: 15px 0px;/*set la distance entre les bord du truc et sont contenue*/
+  text-align: center;
+  box-sizing: border-box;
+}
+
 
 
 
@@ -188,28 +207,28 @@
     background: white;
     color: black;
     width: 16%; /* Modifier la largeur de la table */
-    margin-left:10%;
+    margin-left:5%;
     border-radius: 0px 0px 10px 10px;
 }
 
 .calendrier td {
   width: 9%; /* Modifier la largeur des cellules */
   text-align: center; /* Ajouter la propriété text-align pour centrer les numéros */
-  font-size: 14px;
+  font-size:25%;
 }
 
 .calendrier th {
-  background-color: rgb(248, 26, 133);
-  color: white;
+  background-color: rgb(252, 99, 173);
+  color: rgb(0, 0, 0);
   font-weight: normal; /* Ajouter la propriété font-weight pour enlever la mise en gras */
-  font-size: 15px;
+  font-size: 25%;
 
 }
 .calendrier h2{
-  color : #ffffff;
+  color : #000000;
   font-weight: bold;
   font-size: 20px;
-margin-left: 60px;
+margin-left: 5%;
 }
 
 
@@ -222,17 +241,17 @@ margin-left: 60px;
 .tableau {
   max-height: 400px;
   overflow-y: auto;
+  padding: 13%;
+  margin-top: 0%;
 }
 .tableau table {
     border-collapse: collapse;
     background: transparent;
     color: black;
-    /*width: 16%; /* Modifier la largeur de la table */
-    margin:auto;
+    
 }
 
 .tableau td {
- /* width: 16%; /* Modifier la largeur des cellules */
   text-align: center; /* Ajouter la propriété text-align pour centrer les numéros */
   font-size: 14px;
 }
@@ -240,29 +259,21 @@ margin-left: 60px;
 .tableau th {
   border-bottom: 2px solid black;
   font-weight: normal; /* Ajouter la propriété font-weight pour enlever la mise en gras */
-  font-size: 15px;
+  font-size: 13px;
   padding:5px;
   text-align: center;
   font-weight: bold;
 }
 .tableau h2{
   font-weight: bold;
-  font-size: 20px;
+  font-size: 15px;
+  margin-top: -15%;
+  margin-left: -16%;
+  float: left;
+  
 }
 
-@media screen and (max-width: 600px) {
-  table {
-    width: 10%;
-  }
-  
-  td {
-    width: auto;
-  }
-  
-  h2 {
-    font-size: 1.5em;
-  }
-  }
+
 
 
 
@@ -278,22 +289,40 @@ margin-left: 60px;
   background: transparent;
   color: black;
   margin:auto;
-  margin-top:10%;
+  margin-top:2%;
 }
 
 .infoeleve td {
   text-align: center; /* Ajouter la propriété text-align pour centrer les numéros */
-  font-size: 15px;
+  font-size: 11px;
 }
 
 .infoeleve th {
   border-bottom: 2px solid black;
   color: black;
   font-weight: bold; /* Ajouter la propriété font-weight pour enlever la mise en gras */
+  font-size: 11px;
+  padding:5px;
+}
+.infoeleve h2{
+  color : #000000;
+  font-weight: bold;
   font-size: 15px;
-  padding:7px;
+  margin-left: 10px;
+}
+.agendacalendrier .agenda h1{
+  color : #000000;
+  font-weight: bold;
+  font-size: 13px;
+  margin-left: 7px;
 }
 
+.agendacalendrier .agenda h2{
+  color : #000000;
+  font-weight: bold;
+  font-size: 15px;
+  margin-left: 10px;
+}
 
    /* style bouton*/
 
@@ -324,7 +353,7 @@ margin-left: 60px;
   }
   
   .button1 {
-    margin-top: 80%;
+    margin-top: 15%;
     background-color: white; 
     color: black; 
     border: 2px solid #660099;
@@ -336,7 +365,7 @@ margin-left: 60px;
   }
   
   .button2 {
-  margin-top: 80%;
+  margin-top: 15%;
     background-color: white; 
     color: black; 
     border: 2px solid #660099;
@@ -355,10 +384,9 @@ margin-left: 60px;
       text-decoration: none;
       display: inline-block;
       font-size: 14px;
-      margin: 3px 2px;
+      margin: 0px 2px;
       transition-duration: 0.2s;
       cursor: pointer;
-      border-radius: 0px;
       border-radius: 20px;
 
     }
@@ -367,6 +395,7 @@ margin-left: 60px;
         background-color: white; 
         color: black; 
         border: 2px solid #b3d9ff; /*couleur des contours des boutons*/
+        float:right;
       }
       
       .button3:hover {
@@ -380,6 +409,7 @@ margin-left: 60px;
         background-color: white; 
         color: black; 
         border: 2px solid #b3d9ff; /*couleur des contours des boutons*/
+        float:right;
       }
       
       .button4:hover {
@@ -399,18 +429,21 @@ margin-left: 60px;
         color: white; /*couleur écriture quand passe souris*/
       }
 
-
-
-
-      /* espace entre les boutons Tous les eleves et SNI*/
-    .space {
-        width :400px;
-        height : auto;
-        display : inline-block ;
-
-      }
+/* boutons agenda*/
+ .button6 {
+  background-color: white; 
+  color: black; 
+  border: 2px solid #10a241; /*couleur des contours des boutons*/
+  margin-top: 85%;
+  margin-left:10%;
   
+}
 
+.button6:hover {
+  background-color:#10a241; /*couleur quand passe souris dessus*/
+  color: white; /*couleur écriture quand passe souris*/
+}
+/* style pour la barre de recherche sous menu filiere dans le php */
 
   /* style pour la barre de recherche sous menu filiere*/
 
@@ -419,6 +452,40 @@ body {
   padding: 0;
   background: white;
 }
+.search-box3 {
+  position: relative; 
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  height: 20px; /* largeur de la barre de recherche*/
+  border-radius: 30px;
+  padding: 6px;
+  width: 180px;
+  margin-top:2%;
+  color: black;
+  border: 2px solid  #b3d9ff;
+}
+.search-box3:hover  {
+  width: 180px; /* taille de la barre une fois etendue*/
+  padding: 6px; /* pareil*/
+  background: #3092f5;
+  color: white;
+  border: 2px solid #ffffff;
+
+}
+
+.search-txt1 {
+  border: none;
+  background: none;
+  outline: none;
+  float: left;
+  padding: 0;
+  color: white;
+  font-size: 14.5px; /* taille de la police dans la barre*/
+  transition: 0.4s;
+  line-height: 5px;
+  width: 0px;
+}
+
 .search-box1 {
   position: absolute;
   top: 68%;
