@@ -22,7 +22,7 @@
 <body>
     <div class="conteneur-flexible "> <!--detremine la place que va prendre la barre de recherche et le logo-->
         
-            <img class ="nuage" src="images/logoSite.jpg" alt="logo"/>  <!--place du logo ne pas toucher pour le java script--> 
+            <img class ="nuage" src="logoSite.jpg"/>  <!--place du logo ne pas toucher pour le java script--> 
     
     <div class="barrederecherche">
         <div>
@@ -206,16 +206,16 @@
 
         <div class="graphique">
         <div class="posgraphique">
-            <canvas id="myChart" width="350" height="450" style="margin:auto" ></canvas>
-            <button class="button button1" onclick="Note()">Rendus des activités </button>
-            <button class="button button1" onclick="Act()">Note </button>
+            <canvas id="myChart" width="350" height="350" style="margin-left:20%" ></canvas>
+            <button class="button button1" onclick="Act()">Rendus des activités </button>
+            <button class="button button1" onclick="Note()">Note </button>
             
             <script>
                 var data = {
                     labels: ["Notes au dessus de la moyenne", "Notes en dessou de la moyenne", "Notes non rendu"],
                     datasets: [{
                         label: "Graph",
-                        data: [12, 19, 3],
+                        data: [1, 1, 3  ],
                         backgroundColor: [
                             "rgb( 119, 32, 166 )",
                             "rgb(176, 91, 235)",
@@ -237,6 +237,7 @@
                     options: options
                 });
 
+
                 function Note() {
                     <?php
 		                $conn = new LienBD();
@@ -253,7 +254,8 @@
                                 $inf = $row['inf'];
                                 $nul = $row['nul'];
                             }
-                        echo"myDoughnutChart.data.datasets[0].data = [$sup,$inf,$nul];";
+                            echo"myDoughnutChart.data.datasets[0].data = [$sup,$inf,$nul];";
+                        echo"myDoughnutChart.data.labels = ['Notes au dessus de la moyenne', 'Notes en dessou de la moyenne', 'Notes non rendu'];";
                         echo"myDoughnutChart.update();";
                         }elseif ($result->num_rows == 0) {
                             echo "Aucun résultat trouvé.";
@@ -264,7 +266,11 @@
                 function Act() {
                     <?php
 		                $conn = new LienBD();
-                        $sql = "SELECT COUNT(CASE WHEN liai.Date_rendu<seq.Date_limite AND liai.Date_rendu IS NOT NULL THEN 1 END) as ok,COUNT(CASE WHEN liai.Date_rendu>seq.Date_limite AND liai.Date_rendu IS NOT NULL THEN 1 END) as retard, COUNT(CASE WHEN liai.Date_rendu IS NULL THEN 1 END) as nul FROM liaison_etu_act liai JOIN activite act ON liai.idActivite=act.idActivite JOIN sequence seq ON act.Numero_sequence=seq.Numero_sequence;";
+                        $sql = "SELECT 
+                        COUNT(CASE WHEN liai.Date_rendu<seq.Date_limite AND liai.Date_rendu != 0000-00-00 THEN 1 END) as ok,
+                        COUNT(CASE WHEN liai.Date_rendu>seq.Date_limite THEN 1 END) as retard, 
+                        COUNT(CASE WHEN liai.Date_rendu = 0000-00-00 THEN 1 END) as nul 
+                        FROM liaison_etu_act liai JOIN activite act ON liai.idActivite=act.idActivite JOIN sequence seq ON act.Numero_sequence=seq.Numero_sequence";
 		                $result = $conn->requeterMaBD($sql);
                         if ($result->num_rows > 0 and $result->num_rows < 60) { 
                             while($row = $result->fetch_assoc()) {
@@ -273,6 +279,7 @@
                                 $nul = $row['nul'];
                             }
                         echo"myDoughnutChart.data.datasets[0].data = [$ok,$ret,$nul];";
+                        echo"myDoughnutChart.data.labels = ['Activitée rendues à temps', 'Activitée en retard', 'Activitée non rendu'];";
                         echo"myDoughnutChart.update();";
                         }elseif ($result->num_rows == 0) {
                             echo "Aucun résultat trouvé.";
@@ -280,6 +287,8 @@
                     ?>
                 
                 }
+
+                this.Note();
             </script>
         </div>
         </div>
