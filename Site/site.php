@@ -13,53 +13,55 @@
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans&display=swap" rel="stylesheet"> <import de la police d ecriture>
         <link rel = "stylesheet" href ="style.css"   />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" /> <import du dessin de la loupe>
-            <html lang ="fr">
+           
+        <html lang ="fr">
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <!-- ficher pour l'html du site -->
 
 <body>
     <div class="conteneur-flexible "> <!--detremine la place que va prendre la barre de recherche et le logo-->
-        <div class="nuage"> <!--place du logo ne pas toucher pour le java script-->
-
-        </div>
+        
+            <img class ="nuage" src="logoSite.jpg"/>  <!--place du logo ne pas toucher pour le java script--> 
     
     <div class="barrederecherche">
         <div>
             <form action="site.php" method="POST">
-                <button type="submit" name="action" value="Tous" class="buttonn button5">Tous les élèves </button>
-                <div class="space"></div>
+                <button type="submit" name="action" value="Tous" class="buttonn button5">Tous les élèves </button> 
                 <button type="submit" name="action" value="SNI" class="buttonn button3">SNI </button>
                 <button type="submit" name="action" value="E" class="buttonn button3">E </button>
-                <button type="submit" name="action" value="D" class="buttonn button3">D </button>
                 <button type="submit" name="action" value="E1" class="buttonn button3">E1 </button>
                 <button type="submit" name="action" value="E2" class="buttonn button3">E2 </button>
+                <button type="submit" name="action" value="D" class="buttonn button3">D </button>
                 <button type="submit" name="action" value="D1" class="buttonn button3">D1 </button>
                 <button type="submit" name="action" value="D2" class="buttonn button3">D2 </button>
-            </form>
+                </form>
         </div>
-        <div class="space"></div>
-        <form action="site.php" method="POST">
+        
+         <form action="site.php" method="POST">
             <button type="submit" name="action" value="IDU" class="buttonn button4">IDU </button>
             <button type="submit" name="action" value="G" class="buttonn button4">G </button>
             <button type="submit" name="action" value="G1" class="buttonn button4">G1 </button>
             <button type="submit" name="action" value="G2" class="buttonn button4">G2 </button>
-        </form>
-        <div class="search-box1">
+         </form>
+        <div >
             <form method="GET" action="site.php">
-                <input type="text" id="search1" name="search" onkeydown="searchFunction(event, 'search1')">
+                <input class="buttonn search-box3 " type="text" id="search3" name="search" onkeydown="searchFunction(event, 'search3')" placeholder="Rechercher un élève...">
             </form>
-            <a class="search-btn1" href="#">
-              <i class="fa fa-search" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>  
+            
+        </div>
+         
     </div>
 
     <div class="conteneur-flexible2"><!--determine la place que va prendre le reste des element de la page -->
         <div class="agendacalendrier">
             <div class="agenda">
-
+            <h2 align="left"> Agenda </h2>
+            <h1 align="left">-aucun devoir enregistré </h1>
+            <form action="pageerr.html"> 
+            <button type="submit" name="action" value="G2" class="buttonn button6">ajouter une activité</button>
+            </form>
+ 
             </div>
 
 
@@ -150,6 +152,7 @@
         </div>
         <div class="tableauinfo">
             <div class="tableau" id="tableau">
+                <h2 align= "left"> Tableau de note </h2>
                 <?php
                     $rech = new FonctionPHP();
                     if (isset($_GET['search'])) {
@@ -174,19 +177,11 @@
                 ?>
             </div>
             <div class="infoeleve" id="infoeleve">
-                <div class="search-box2">
-                    <form method="GET" action="site.php">
-                        <input type="text" id="search2" name="search2" onkeydown="searchFunction(event, 'search2')" >
-                    </form>
-                    <a class="search-btn2" href="#">
-                        <i class="fa fa-search" aria-hidden="true"></i>
-                    </a>
-                  
-                </div>  
+            <h2 align="left"> Information éleves</h2>
                 <?php
                     $rech = new FonctionPHP();
-                    if (isset($_GET['search2'])) {
-                        $searchTerm = $_GET['search2'];
+                    if (isset($_GET['search'])) {
+                        $searchTerm = $_GET['search'];
                     }else{
                         $searchTerm = "";
                     }
@@ -210,19 +205,21 @@
 
 
         <div class="graphique">
-            <canvas id="myChart"></canvas>
-            <button class="button1"onclick="Note()">Rendus des activités </button>
-            <button onclick="Act()">Note </button>
+        <div class="posgraphique">
+            <canvas id="myChart" width="350" height="350" style="margin-left:20%" ></canvas>
+            <button class="button button1" onclick="Act()">Rendus des activités </button>
+            <button class="button button1" onclick="Note()">Note </button>
+            
             <script>
                 var data = {
                     labels: ["Notes au dessus de la moyenne", "Notes en dessou de la moyenne", "Notes non rendu"],
                     datasets: [{
                         label: "Graph",
-                        data: [12, 19, 3],
+                        data: [1, 1, 3  ],
                         backgroundColor: [
-                            "rgb(255, 99, 132)",
-                            "rgb(54, 162, 235)",
-                            "rgb(255, 205, 86)"
+                            "rgb( 119, 32, 166 )",
+                            "rgb(176, 91, 235)",
+                            "rgb(131, 61, 179 )"
                         ],
                         hoverOffset: 4
                     }]
@@ -240,6 +237,7 @@
                     options: options
                 });
 
+
                 function Note() {
                     <?php
 		                $conn = new LienBD();
@@ -256,7 +254,8 @@
                                 $inf = $row['inf'];
                                 $nul = $row['nul'];
                             }
-                        echo"myDoughnutChart.data.datasets[0].data = [$sup,$inf,$nul];";
+                            echo"myDoughnutChart.data.datasets[0].data = [$sup,$inf,$nul];";
+                        echo"myDoughnutChart.data.labels = ['Notes au dessus de la moyenne', 'Notes en dessou de la moyenne', 'Notes non rendu'];";
                         echo"myDoughnutChart.update();";
                         }elseif ($result->num_rows == 0) {
                             echo "Aucun résultat trouvé.";
@@ -267,7 +266,11 @@
                 function Act() {
                     <?php
 		                $conn = new LienBD();
-                        $sql = "SELECT COUNT(CASE WHEN liai.Date_rendu<seq.Date_limite AND liai.Date_rendu IS NOT NULL THEN 1 END) as ok,COUNT(CASE WHEN liai.Date_rendu>seq.Date_limite AND liai.Date_rendu IS NOT NULL THEN 1 END) as retard, COUNT(CASE WHEN liai.Date_rendu IS NULL THEN 1 END) as nul FROM liaison_etu_act liai JOIN activite act ON liai.idActivite=act.idActivite JOIN sequence seq ON act.Numero_sequence=seq.Numero_sequence;";
+                        $sql = "SELECT 
+                        COUNT(CASE WHEN liai.Date_rendu<seq.Date_limite AND liai.Date_rendu != 0000-00-00 THEN 1 END) as ok,
+                        COUNT(CASE WHEN liai.Date_rendu>seq.Date_limite THEN 1 END) as retard, 
+                        COUNT(CASE WHEN liai.Date_rendu = 0000-00-00 THEN 1 END) as nul 
+                        FROM liaison_etu_act liai JOIN activite act ON liai.idActivite=act.idActivite JOIN sequence seq ON act.Numero_sequence=seq.Numero_sequence";
 		                $result = $conn->requeterMaBD($sql);
                         if ($result->num_rows > 0 and $result->num_rows < 60) { 
                             while($row = $result->fetch_assoc()) {
@@ -276,6 +279,7 @@
                                 $nul = $row['nul'];
                             }
                         echo"myDoughnutChart.data.datasets[0].data = [$ok,$ret,$nul];";
+                        echo"myDoughnutChart.data.labels = ['Activitée rendues à temps', 'Activitée en retard', 'Activitée non rendu'];";
                         echo"myDoughnutChart.update();";
                         }elseif ($result->num_rows == 0) {
                             echo "Aucun résultat trouvé.";
@@ -283,10 +287,13 @@
                     ?>
                 
                 }
+
+                this.Note();
             </script>
         </div>
+        </div>
 
-    </div>
+        </div>
     </div>
 
     <script>

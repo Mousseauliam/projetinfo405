@@ -46,7 +46,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
     
@@ -62,7 +62,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
     
@@ -78,7 +78,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
     
@@ -94,7 +94,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
 
@@ -110,7 +110,7 @@ class FonctionPHP
             }
             echo "</table>"; // Fermeture du tableau HTML
         }elseif ($result->num_rows == 0) {
-            echo "Aucun résultat trouvé.";
+            echo "<p>Aucun résultat trouvé.</p>";
         }
     }
 
@@ -127,7 +127,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 
@@ -143,7 +143,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 
@@ -159,7 +159,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 
@@ -175,7 +175,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 
@@ -191,7 +191,7 @@ class FonctionPHP
 			 }
 			echo "</table>"; // Fermeture du tableau HTML
 		}elseif ($result->num_rows == 0) {
-			echo "Aucun résultat trouvé.";
+			echo "<p>Aucun résultat trouvé.</p>";
 		}
     }
 }
