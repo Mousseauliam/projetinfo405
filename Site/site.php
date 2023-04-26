@@ -22,7 +22,7 @@
 <body>
     <div class="conteneur-flexible "> <!--detremine la place que va prendre la barre de recherche et le logo-->
         
-            <img class ="nuage" src="logoSite.jpg"/>  <!--place du logo ne pas toucher pour le java script--> 
+            <img class ="nuage" src="images/logoSite.jpg"/>  <!--place du logo ne pas toucher pour le java script--> 
     
     <div class="barrederecherche">
         <div>
