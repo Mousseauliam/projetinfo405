@@ -57,9 +57,9 @@
         <div class="agendacalendrier">
             <div class="agenda">
             <h2 align="left"> Agenda </h2>
-            <h1 align="left">-aucun devoir enregistré </h1>
+            <h1 align="left">- Aucun devoir enregistré </h1>
             <form action="pageerr.html"> 
-            <button type="submit" name="action" value="G2" class="buttonn button6">ajouter une activité</button>
+            <button type="submit" name="action" value="G2" class="buttonn button6">Ajouter une activité</button>
             </form>
  
             </div>
@@ -152,7 +152,7 @@
         </div>
         <div class="tableauinfo">
             <div class="tableau" id="tableau">
-                <h2 align= "left"> Tableau de note </h2>
+                <h2 align= "left"> Tableau de notes </h2>
                 <?php
                     $rech = new FonctionPHP();
                     if (isset($_GET['search'])) {
@@ -177,7 +177,7 @@
                 ?>
             </div>
             <div class="infoeleve" id="infoeleve">
-            <h2 align="left"> Information éleves</h2>
+            <h2 align="left"> Informations des éleves</h2>
                 <?php
                     $rech = new FonctionPHP();
                     if (isset($_GET['search'])) {
@@ -207,19 +207,19 @@
         <div class="graphique">
         <div class="posgraphique">
             <canvas id="myChart" width="350" height="350" style="margin-left:20%" ></canvas>
-            <button class="button button1" onclick="Act()">Rendus des activités </button>
-            <button class="button button1" onclick="Note()">Note </button>
+            <button class="button button1" onclick="Act()">Rendues des activités </button>
+            <button class="button button1" onclick="Note()">Notes </button>
             
             <script>
                 var data = {
-                    labels: ["Notes au dessus de la moyenne", "Notes en dessou de la moyenne", "Notes non rendu"],
+                    labels: ["Note(s) au dessus de la moyenne", "Note(s) en dessous de la moyenne", "Note(s) non rendue(s)"],
                     datasets: [{
                         label: "Graph",
                         data: [1, 1, 3  ],
                         backgroundColor: [
                             "rgb( 119, 32, 166 )",
                             "rgb(176, 91, 235)",
-                            "rgb(131, 61, 179 )"
+                            "rgb(204,102,255 )"
                         ],
                         hoverOffset: 4
                     }]
@@ -255,7 +255,7 @@
                                 $nul = $row['nul'];
                             }
                             echo"myDoughnutChart.data.datasets[0].data = [$sup,$inf,$nul];";
-                        echo"myDoughnutChart.data.labels = ['Notes au dessus de la moyenne', 'Notes en dessou de la moyenne', 'Notes non rendu'];";
+                        echo"myDoughnutChart.data.labels = ['Note(s) au dessus de la moyenne', 'Note(s) en dessous de la moyenne', 'Note(s) non rendue(s)'];";
                         echo"myDoughnutChart.update();";
                         }elseif ($result->num_rows == 0) {
                             echo "Aucun résultat trouvé.";
@@ -279,7 +279,7 @@
                                 $nul = $row['nul'];
                             }
                         echo"myDoughnutChart.data.datasets[0].data = [$ok,$ret,$nul];";
-                        echo"myDoughnutChart.data.labels = ['Activitée rendues à temps', 'Activitée en retard', 'Activitée non rendu'];";
+                        echo"myDoughnutChart.data.labels = ['Activité(s) rendue(s) à temps', 'Activité(s) en retard', 'Activité(s) non rendue(s)'];";
                         echo"myDoughnutChart.update();";
                         }elseif ($result->num_rows == 0) {
                             echo "Aucun résultat trouvé.";
